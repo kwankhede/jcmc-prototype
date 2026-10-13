@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600" role="img" aria-label="Corporation building">
+  <rect width="800" height="600" fill="#e5efea"/>
+  <g fill="none" stroke="#6d8d7e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" opacity=".75">
+    <path d="M240 420V252l80-78 80 78V420"/>
+    <path d="M176 420H624"/>
+    <path d="M296 420v-72h48v72"/>
+    <circle cx="320" cy="213" r="13"/>
+    <path d="M464 420V300h112v120"/>
+    <path d="M492 339h24M532 339h24M492 375h24M532 375h24"/>
+  </g>
+  <text x="50%" y="507" text-anchor="middle" fill="#1b5440"
+        font-family="Mukta, sans-serif" font-size="37" font-weight="600">महानगरपालिका भवन</text>
+  <text x="50%" y="549" text-anchor="middle" fill="#6d8d7e"
+        font-family="Mukta, sans-serif" font-size="28">Corporation building — replace this file</text>
+</svg>

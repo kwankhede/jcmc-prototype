@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 550" width="880" height="550" role="img" aria-label="Photograph">
+  <rect width="880" height="550" fill="#e5efea"/>
+  <g fill="none" stroke="#6d8d7e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" opacity=".75">
+    <path d="M264 385V231l88-72 88 72V385"/>
+    <path d="M194 385H686"/>
+    <path d="M326 385v-66h53v66"/>
+    <circle cx="352" cy="195" r="12"/>
+    <path d="M510 385V275h123v110"/>
+    <path d="M541 311h26M585 311h26M541 344h26M585 344h26"/>
+  </g>
+  <text x="50%" y="465" text-anchor="middle" fill="#1b5440"
+        font-family="Mukta, sans-serif" font-size="34" font-weight="600">छायाचित्र</text>
+  <text x="50%" y="503" text-anchor="middle" fill="#6d8d7e"
+        font-family="Mukta, sans-serif" font-size="25">Photograph — replace this file</text>
+</svg>

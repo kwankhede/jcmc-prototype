@@ -1,0 +1,3 @@
+# Design prototype. Not the live website of any authority.
+User-agent: *
+Disallow: /
