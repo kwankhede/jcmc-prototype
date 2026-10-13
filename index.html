@@ -127,7 +127,10 @@ button{font-family:inherit;font-size:inherit;cursor:pointer}
 .herophoto .swipenav{margin:0;padding:0 11px 10px;background:var(--surface);border-top:1px solid var(--line)}
 .herophoto .swipenav .sbtn{width:30px;height:30px}
 .herophoto .swipenav .sbtn svg{width:15px;height:15px}
-@media (max-width:900px){.herophoto{display:none}}
+/* most citizens arrive on a phone: the photographs belong there too */
+@media (max-width:900px){.herophoto{margin-top:4px}
+  .hslide img{aspect-ratio:3/2}
+  .herophoto .swipenav{padding:0 10px 9px}}
 
 .govgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(224px,1fr));gap:11px}
 .govlink{display:flex;gap:11px;align-items:flex-start;background:var(--surface);
