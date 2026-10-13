@@ -6,11 +6,16 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="description" content="Design prototype for the Jalgaon City Municipal Corporation website. Not the live site.">
 <title>Jalgaon Civic Prototype</title>
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><text y='26' font-size='26'>&#2332;</text></svg>">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700;800&family=Mukta:wght@400;500;600;700;800&display=swap">
+<link rel="icon" type="image/png" href="images/favicon.png">
+<link rel="apple-touch-icon" href="images/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@700;800&family=Mukta:wght@400;700&display=swap">
 <style>
   :root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-  html,body{margin:0} img{max-width:100%} [hidden]{display:none!important}
+  html,body{margin:0}
+  img{max-width:100%}
+  [hidden]{display:none!important}
 </style>
 </head>
 <body>
@@ -73,7 +78,7 @@ button{font-family:inherit;font-size:inherit;cursor:pointer}
 .util .wrap{display:flex;gap:9px;align-items:center;flex-wrap:wrap;padding-block:7px;font-size:.8em}
 .util .sp{margin-left:auto}
 .ubtn{background:transparent;border:1px solid rgba(255,255,255,.42);color:var(--primary-ink);
-  border-radius:7px;padding:3px 10px;font-weight:600;line-height:1.5}
+  border-radius:7px;padding:3px 10px;font-weight:700;line-height:1.5}
 :root[data-theme="dark"] .ubtn,[data-hc="on"] .ubtn{border-color:currentColor}
 .ubtn[aria-pressed="true"]{background:var(--primary-ink);color:var(--primary);border-color:var(--primary-ink)}
 .ugroup{display:inline-flex;gap:4px;align-items:center}
@@ -95,10 +100,10 @@ button{font-family:inherit;font-size:inherit;cursor:pointer}
 .livebar .wrap{display:flex;gap:12px;align-items:center;padding-block:9px;font-size:.88em}
 .lb-tag{display:inline-flex;gap:7px;align-items:center;flex:none;font-size:.78em;font-weight:800;
   letter-spacing:.12em;text-transform:uppercase;color:var(--alert)}
-.lb-txt{flex:1;min-width:0;color:var(--ink);text-decoration:none;font-weight:600;
+.lb-txt{flex:1;min-width:0;color:var(--ink);text-decoration:none;font-weight:700;
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .lb-txt:hover{color:var(--primary)}
-.lb-txt .tm{color:var(--muted);font-weight:500;margin-left:9px;font-size:.92em}
+.lb-txt .tm{color:var(--muted);font-weight:700;margin-left:9px;font-size:.92em}
 .lb-all{flex:none;font-weight:700;font-size:.86em;text-decoration:none;color:var(--accent);white-space:nowrap}
 @media (max-width:560px){.lb-all{display:none}}
 
@@ -115,7 +120,7 @@ button{font-family:inherit;font-size:inherit;cursor:pointer}
 .shot{margin:0;border-radius:var(--r);overflow:hidden;border:1px solid var(--line);
   background:var(--surface);box-shadow:var(--shadow)}
 .shot img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;background:var(--surface2)}
-.shot figcaption{padding:9px 12px;font-size:.84em;font-weight:600;line-height:1.35}
+.shot figcaption{padding:9px 12px;font-size:.84em;font-weight:700;line-height:1.35}
 .shot figcaption span{display:block;font-weight:400;font-size:.88em;color:var(--muted);margin-top:2px}
 
 /* masthead */
@@ -123,8 +128,17 @@ header.mast{background:var(--surface);border-bottom:1px solid var(--line);positi
 header.mast::after{content:'';position:absolute;left:0;right:0;bottom:-1px;height:2px;
   background:linear-gradient(90deg,var(--primary),var(--accent2) 42%,transparent 78%)}
 .mast .wrap{display:flex;gap:14px;align-items:center;padding-block:15px;flex-wrap:wrap}
-.seal{width:58px;height:58px;flex:none}
-.mast .t1{font-family:var(--disp);font-weight:900;font-size:1.5em;color:var(--primary);line-height:1.1}
+.seal{width:64px;height:64px;flex:none;display:block;object-fit:contain}
+.mast picture{flex:none;display:block;line-height:0}
+/* the emblem is drawn in black line art; on a dark ground it needs its own */
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .seal{
+  background:#fff;border-radius:50%;padding:3px;box-sizing:border-box}}
+:root[data-theme="dark"] .seal{background:#fff;border-radius:50%;padding:3px;box-sizing:border-box}
+:root[data-hc="on"] .seal{background:#fff;border-radius:50%;padding:3px;box-sizing:border-box}
+.mast .est{max-width:none}
+.mast .est span{display:block;white-space:pre-line;margin-top:1px}
+@media (max-width:860px){.mast .est{display:none}}
+.mast .t1{font-family:var(--disp);font-weight:800;font-size:1.5em;color:var(--primary);line-height:1.1}
 .mast .t2{font-size:.82em;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin-top:2px}
 .mast .t3{font-size:.76em;color:var(--muted)}
 .mast .est{margin-left:auto;text-align:right;font-size:.76em;color:var(--muted);line-height:1.5}
@@ -135,7 +149,7 @@ nav.main{background:var(--primary);position:sticky;top:env(safe-area-inset-top,0
 nav.main ul{list-style:none;margin:0;padding:0;display:flex;overflow-x:auto;scrollbar-width:none}
 nav.main ul::-webkit-scrollbar{display:none}
 nav.main a{color:var(--primary-ink);text-decoration:none;display:block;padding:11px 14px;
-  font-weight:600;font-size:.9em;white-space:nowrap;border-bottom:3px solid transparent}
+  font-weight:700;font-size:.9em;white-space:nowrap;border-bottom:3px solid transparent}
 nav.main a[aria-current="page"]{border-bottom-color:var(--accent2);background:rgba(255,255,255,.1)}
 
 section{padding-block:30px}
@@ -160,14 +174,14 @@ section{padding-block:30px}
 .searchbox input{flex:1;min-width:0;border:0;padding:14px 16px;font-family:inherit;font-size:1.02em;background:var(--surface);color:var(--ink)}
 .searchbox button{border:0;background:var(--primary);color:var(--primary-ink);padding:0 22px;font-weight:700;display:flex;align-items:center;gap:7px}
 .hint{font-size:.81em;color:var(--muted);margin:9px 0 0}
-.hint code{background:var(--surface2);padding:2px 7px;border-radius:5px;font-weight:600}
+.hint code{background:var(--surface2);padding:2px 7px;border-radius:5px;font-weight:700}
 #results{margin-top:13px;max-width:660px;display:none;flex-direction:column;gap:1px;background:var(--line);
   border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:var(--shadow)}
 #results.on{display:flex}
 #results a{background:var(--surface);padding:11px 14px;text-decoration:none;display:flex;gap:10px;align-items:center}
 #results a:hover{background:var(--primary-soft)}
 #results .k{font-size:.68em;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--accent);flex:none;width:76px}
-#results .n{color:var(--ink);font-weight:600}
+#results .n{color:var(--ink);font-weight:700}
 #results .none{background:var(--surface);padding:13px 14px;color:var(--muted)}
 
 /* tiles */
@@ -191,7 +205,7 @@ ul.feed{list-style:none;margin:0;padding:0}
 ul.feed li{padding:12px 0;border-top:1px solid var(--line);display:flex;gap:11px;align-items:flex-start}
 ul.feed li:first-child{border-top:0}
 .feed .bd{flex:1;min-width:0}
-.feed .ttl{font-weight:600;line-height:1.4}
+.feed .ttl{font-weight:700;line-height:1.4}
 .feed .meta{font-size:.78em;color:var(--muted);margin-top:3px;display:flex;gap:9px;flex-wrap:wrap}
 .tag{font-size:.68em;font-weight:800;letter-spacing:.07em;text-transform:uppercase;padding:3px 9px;border-radius:99px;
   background:var(--accent-soft);color:var(--accent);border:1px solid color-mix(in srgb,var(--accent) 30%,transparent);white-space:nowrap;flex:none}
@@ -206,7 +220,7 @@ ul.feed li:first-child{border-top:0}
 /* quick links */
 .qls{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:9px}
 .ql{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px;text-decoration:none;
-  color:var(--ink);display:flex;gap:10px;align-items:center;font-size:.9em;font-weight:600;line-height:1.3}
+  color:var(--ink);display:flex;gap:10px;align-items:center;font-size:.9em;font-weight:700;line-height:1.3}
 .ql:hover{border-color:var(--accent);background:var(--accent-soft)}
 .ql .ic{width:21px;height:21px;color:var(--accent)}
 
@@ -224,7 +238,7 @@ ul.feed li:first-child{border-top:0}
 /* stats */
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(138px,1fr));gap:12px}
 .stat{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:15px}
-.stat .v{font-family:var(--disp);font-weight:900;font-size:1.55em;color:var(--primary);line-height:1.1;font-variant-numeric:tabular-nums}
+.stat .v{font-family:var(--disp);font-weight:800;font-size:1.55em;color:var(--primary);line-height:1.1;font-variant-numeric:tabular-nums}
 .stat .l{font-size:.79em;color:var(--muted);margin-top:4px}
 
 /* departments — the Corporation's real structure, groups with their sections */
@@ -247,7 +261,7 @@ ul.feed li:first-child{border-top:0}
 ul.rows{list-style:none;margin:0;padding:0}
 ul.rows li{padding:11px 0;border-top:1px solid var(--line);display:flex;gap:11px;align-items:baseline;flex-wrap:wrap}
 ul.rows li:first-child{border-top:0}
-.rows .ttl{flex:1;min-width:0;font-weight:500}
+.rows .ttl{flex:1;min-width:0;font-weight:700}
 .rows .dt{font-size:.79em;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
 .figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(112px,1fr));gap:10px}
 .fig{background:var(--surface2);border-radius:10px;padding:12px}
@@ -261,7 +275,7 @@ ul.rows li:first-child{border-top:0}
   border-radius:10px;padding:13px;display:flex;gap:11px;align-items:flex-start}
 .help .ic{color:var(--accent);width:22px;height:22px}
 .help .n{font-weight:700;font-size:.92em}
-.help .v{font-variant-numeric:tabular-nums;font-weight:600;color:var(--primary);font-size:.92em;margin-top:2px}
+.help .v{font-variant-numeric:tabular-nums;font-weight:700;color:var(--primary);font-size:.92em;margin-top:2px}
 
 /* service detail */
 .detail{display:none}.detail.on{display:block}.home.off{display:none}
@@ -284,6 +298,75 @@ footer ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;
 .fbot{margin-top:24px;padding-top:15px;border-top:1px solid rgba(255,255,255,.22);font-size:.81em;opacity:.9;
   display:flex;gap:14px;flex-wrap:wrap;align-items:baseline}
 .badge{border:1px solid rgba(255,255,255,.4);border-radius:6px;padding:2px 9px;font-size:.92em;font-weight:700}
+
+/* ── motion layer ────────────────────────────────────────────────────────────
+   Nothing here starts by itself, loops, or hides content the visitor has not
+   already seen. Every control is a real button, reachable by keyboard. The
+   whole layer is switched off when the operating system asks for less motion,
+   which GIGW inherits from WCAG 2.1 SC 2.2.2 and SC 2.3.3.                   */
+
+.vh{position:absolute!important;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;
+  clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}
+
+/* reveal: applied by script only, so the page is fully legible without it */
+.rv{opacity:0;transform:translateY(13px);
+  transition:opacity .52s cubic-bezier(.22,.61,.36,1),transform .52s cubic-bezier(.22,.61,.36,1)}
+.rv.in{opacity:1;transform:none}
+.rv.stg>*{opacity:0;transform:translateY(9px);
+  transition:opacity .42s cubic-bezier(.22,.61,.36,1),transform .42s cubic-bezier(.22,.61,.36,1)}
+.rv.stg.in>*{opacity:1;transform:none}
+.rv.stg.in>*:nth-child(1){transition-delay:.03s} .rv.stg.in>*:nth-child(2){transition-delay:.07s}
+.rv.stg.in>*:nth-child(3){transition-delay:.11s} .rv.stg.in>*:nth-child(4){transition-delay:.15s}
+.rv.stg.in>*:nth-child(5){transition-delay:.19s} .rv.stg.in>*:nth-child(6){transition-delay:.23s}
+.rv.stg.in>*:nth-child(7){transition-delay:.26s} .rv.stg.in>*:nth-child(8){transition-delay:.29s}
+.rv.stg.in>*:nth-child(n+9){transition-delay:.32s}
+
+/* a quantity that has finished counting must never shift the layout */
+.stat .v{font-variant-numeric:tabular-nums}
+
+/* manual slider for the schemes row — prev, next and one dot per card */
+.swipenav{display:flex;align-items:center;gap:9px;margin-top:11px;flex-wrap:wrap}
+.sbtn{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--surface);
+  color:var(--primary);display:grid;place-items:center;cursor:pointer;flex:0 0 auto;
+  transition:background .18s,border-color .18s,transform .14s}
+.sbtn svg{width:17px;height:17px}
+.sbtn:hover:not(:disabled){background:var(--primary-soft);border-color:var(--primary)}
+.sbtn:active:not(:disabled){transform:scale(.93)}
+.sbtn:disabled{opacity:.32;cursor:default}
+.sdots{display:flex;gap:6px;align-items:center;margin-inline-start:3px}
+.sdots button{width:7px;height:7px;padding:0;border:0;border-radius:50%;background:var(--line);
+  cursor:pointer;transition:background .22s,width .22s}
+.sdots button[aria-current="true"]{background:var(--primary);width:19px;border-radius:4px}
+.sdots button:hover{background:var(--primary2)}
+
+/* cards acknowledge the pointer; they do not move on their own */
+.tile,.scheme,.help,.ql,.shot{transition:transform .2s cubic-bezier(.22,.61,.36,1),
+  box-shadow .2s ease,border-color .2s ease}
+.tile:hover,.scheme:hover,.help:hover,.ql:hover{transform:translateY(-2px)}
+.shot:hover{transform:translateY(-3px);box-shadow:0 2px 4px rgba(22,26,21,.07),0 14px 30px rgba(22,26,21,.1)}
+.shot img{transition:transform .5s cubic-bezier(.22,.61,.36,1)}
+.shot:hover img{transform:scale(1.035)}
+
+/* back to top — appears after a deliberate scroll, never covers content */
+.totop{position:fixed;inset-inline-end:18px;inset-block-end:18px;z-index:40;width:44px;height:44px;
+  border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--primary);
+  display:grid;place-items:center;cursor:pointer;box-shadow:var(--shadow);
+  opacity:0;visibility:hidden;transform:translateY(9px);
+  transition:opacity .26s ease,transform .26s ease,visibility .26s,background .18s}
+.totop svg{width:19px;height:19px}
+.totop.on{opacity:1;visibility:visible;transform:none}
+.totop:hover{background:var(--primary-soft)}
+@media (max-width:600px){.totop{inset-block-end:12px;inset-inline-end:12px;width:40px;height:40px}}
+
+/* in-page jumps glide, and stop clear of the sticky bar */
+html{scroll-padding-top:88px}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+
+@media (prefers-reduced-motion:reduce){
+  .rv,.rv.stg>*{opacity:1!important;transform:none!important}
+  .shot:hover img,.tile:hover,.scheme:hover,.help:hover,.ql:hover,.shot:hover{transform:none!important}
+  .totop{transition:none}
+}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 
@@ -305,18 +388,18 @@ footer ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;
 </div></div>
 
 <header class="mast"><div class="wrap">
-  <svg class="seal" viewBox="0 0 64 64" aria-hidden="true">
-    <circle cx="32" cy="32" r="30" fill="var(--primary-soft)" stroke="var(--primary)" stroke-width="2.5"/>
-    <path d="M32 14c7 6 10 12 10 19a10 10 0 0 1-20 0c0-7 3-13 10-19z" fill="none" stroke="var(--accent)" stroke-width="2.2"/>
-    <path d="M32 20v22" stroke="var(--accent)" stroke-width="1.6"/>
-    <path d="M18 48h28" stroke="var(--primary)" stroke-width="2.6" stroke-linecap="round"/>
-  </svg>
+  <picture>
+    <source srcset="images/logo.webp" type="image/webp">
+    <img class="seal" src="images/logo.png" width="180" height="180" alt="" aria-hidden="true" fetchpriority="high">
+  </picture>
   <div>
     <div class="t1">जळगाव शहर महानगरपालिका</div>
     <div class="t2">Jalgaon City Municipal Corporation</div>
     <div class="t3" data-t="state">महाराष्ट्र शासन · Government of Maharashtra</div>
   </div>
-  <div class="est"><b data-t="estA">स्थापना २००३</b><br><span data-t="estB">केळी नगरी · सुवर्ण नगरी</span></div>
+  <div class="est"><b data-t="estA">स्थापना २००३</b><br><span data-t="estB">साक्षर शहर
+सुंदर शहर
+हिरवेगार शहर</span></div>
 </div></header>
 
 <nav class="main" aria-label="Primary"><div class="wrap"><ul id="nav"></ul></div></nav>
@@ -562,7 +645,7 @@ const T={
  skip:["मुख्य मजकुराकडे जा","Skip to main content"],
  txtsize:["अक्षर आकार","Text size"], contrast:["उच्च विरोधाभास","High contrast"],
  state:["महाराष्ट्र शासन · Government of Maharashtra","Government of Maharashtra"],
- estA:["स्थापना २००३","Established 2003"], estB:["केळी नगरी · सुवर्ण नगरी","Banana City · Golden City"],
+ estA:["स्थापना २००३","Established 2003"], estB:["साक्षर शहर\nसुंदर शहर\nहिरवेगार शहर","Literate city\nBeautiful city\nGreen city"],
  heroEye:["नागरिक सेवा","Citizen services"],
  heroH:["तुम्हाला कोणती सेवा हवी आहे?","What do you need from the Corporation?"],
  heroP:["सेवा, सूचना, निविदा व कागदपत्रांमधून शोधा. मराठी, इंग्रजी अथवा रोमन लिपीत टाइप करा.",
@@ -769,9 +852,9 @@ const WORKS=[
  {t:["रस्ते डांबरीकरण","Road resurfacing"],k:["सुरू","In progress"],g:1,d:["प्रभाग ७, ८","Wards 7, 8"]},
  {t:["महात्मा फुले उद्यान विकास","Mahatma Phule garden development"],k:["निविदा टप्पा","At tender"],d:["प्रभाग ९","Ward 9"]},
 ];
-const STATS=[["४,६०,२२८","4,60,228","लोकसंख्या (जनगणना २०११)","Population (Census 2011)"],
- ["६८.७८","68.78","चौरस किलोमीटर क्षेत्रफळ","Square kilometres"],
- ["१९","19","प्रभाग","Wards"],["७५","75","निर्वाचित सदस्य","Elected members"],
+const STATS=[["४,६०,२२८","4,60,228","लोकसंख्या (जनगणना २०११)","Population (Census 2011)",1],
+ ["६८.७८","68.78","चौरस किलोमीटर क्षेत्रफळ","Square kilometres",1],
+ ["१९","19","प्रभाग","Wards",1],["७५","75","निर्वाचित सदस्य","Elected members",1],
  ["२००३","2003","महानगरपालिका स्थापना","Corporation established"]];
 const FIGS=[["२०२६-२७","2026-27","चालू वर्ष, उपलब्ध","Current year, live"],
  ["२०२५-२६","2025-26","अंदाजपत्रक","Budget"],["२०२४-२५","2024-25","अंदाजपत्रक","Budget"]];
@@ -842,7 +925,7 @@ function paint(){
   const rows=(arr,el)=>$(el).innerHTML=arr.map(r=>`<li><span class="tag${r.g?" g":""}">${esc(r.k[L])}</span>
     <span class="ttl">${esc(r.t[L])}</span><span class="dt">${esc(r.d[L])}</span></li>`).join("");
   rows(TENDERS,"#tenderList"); rows(WORKS,"#worksList");
-  $("#stats").innerHTML=STATS.map(s=>`<div class="stat"><div class="v">${esc(L?s[1]:s[0])}</div>
+  $("#stats").innerHTML=STATS.map(s=>`<div class="stat"><div class="v"><span class="cnt"${s[4]?" data-count":""} aria-hidden="true">${esc(L?s[1]:s[0])}</span><span class="vh">${esc(L?s[1]:s[0])}</span></div>
     <div class="l">${esc(L?s[3]:s[2])}</div></div>`).join("");
   $("#figs").innerHTML=FIGS.map(f=>`<div class="fig"><div class="v">${esc(L?f[1]:f[0])}</div>
     <div class="l">${esc(L?f[3]:f[2])}</div></div>`).join("");
@@ -854,6 +937,7 @@ function paint(){
     <div class="v">${esc(h[3]==="—"?(L?"Department line — see directory":"विभागीय क्रमांक — संपर्क सूची पहा"):h[3])}</div></div></div>`).join("");
   if($("#detail").classList.contains("on")) openSvc(current,true);
   search();
+  if(window.motion) window.motion();
 }
 
 function search(){
@@ -894,6 +978,158 @@ document.querySelectorAll("[data-step]").forEach(b=>b.onclick=()=>{
 });
 $("#hc").onclick=()=>{ const on=document.documentElement.getAttribute("data-hc")==="on";
   document.documentElement.setAttribute("data-hc",on?"off":"on"); $("#hc").setAttribute("aria-pressed",String(!on)); };
+
+/* ── motion layer ────────────────────────────────────────────────────────────
+   Three pieces of movement, all of them answers to something the visitor did:
+   a reveal as a section is scrolled to, a count-up of the five city figures
+   the first time they come into view, and a slider the visitor drives. None
+   repeats, none loops, none can be missed by waiting. */
+(function(){
+  const RMQ = matchMedia("(prefers-reduced-motion: reduce)");
+  const D9  = "०१२३४५६७८९";
+  const toAscii = t => t.replace(/[०-९]/g, d => D9.indexOf(d));
+  const toDev   = t => t.replace(/[0-9]/g, d => D9[+d]);
+  const hasDev  = t => /[०-९]/.test(t);
+  const groupIN = d => d.length<=3 ? d
+      : d.slice(0,-3).replace(/\B(?=(\d{2})+(?!\d))/g, ",") + "," + d.slice(-3);
+
+  const CHEV = d => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"'
+    + ' stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'
+    + (d<0 ? "M15 18l-6-6 6-6" : "M9 18l6-6-6-6") + '"/></svg>';
+  const UP = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"'
+    + ' stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
+    + '<path d="M12 19V5M5 12l7-7 7 7"/></svg>';
+
+  /* 1 · reveal — once per element, never reversed, never repeated */
+  let revealed = false;
+  function reveal(){
+    if(revealed || RMQ.matches) return;
+    revealed = true;
+    const grids = new Set(["tiles","stats","gallery","helps","dgroups","qls","figs","swipe","livegrid","grid2"]);
+    const io = new IntersectionObserver((entries, ob) => {
+      entries.forEach(e => {
+        if(!e.isIntersecting) return;
+        e.target.classList.add("in");
+        ob.unobserve(e.target);
+        if(e.target.id === "stats") countUp();
+      });
+    }, { rootMargin: "0px 0px -7% 0px", threshold: 0.08 });
+    document.querySelectorAll("#home section:not(.hero) .wrap > *").forEach(el => {
+      el.classList.add("rv");
+      if([...el.classList].some(c => grids.has(c))) el.classList.add("stg");
+      io.observe(el);
+    });
+  }
+
+  /* 2 · count-up — runs once per language, ends on the exact published figure */
+  let countedFor = null;
+  function countUp(){
+    const host = document.getElementById("stats");
+    if(!host || RMQ.matches || countedFor === L) return;
+    countedFor = L;
+    host.querySelectorAll(".cnt[data-count]").forEach(el => {
+      const target = el.textContent, dev = hasDev(target);
+      const raw = toAscii(target).replace(/,/g, "");
+      const n = parseFloat(raw);
+      if(!isFinite(n)) return;
+      const places = (raw.split(".")[1] || "").length;
+      const t0 = performance.now(), DUR = 850;
+      const show = v => {
+        let t = places ? v.toFixed(places) : String(Math.round(v));
+        if(places){ const p = t.split("."); t = groupIN(p[0]) + "." + p[1]; }
+        else t = groupIN(t);
+        el.textContent = dev ? toDev(t) : t;
+      };
+      show(0);
+      (function step(now){
+        const p = Math.min(1, (now - t0) / DUR);
+        show(n * (1 - Math.pow(1 - p, 3)));
+        if(p < 1) requestAnimationFrame(step);
+        else el.textContent = target;      /* always lands on the published value */
+      })(t0);
+    });
+  }
+
+  /* 3 · slider — the visitor moves it; it never moves itself */
+  function slider(){
+    const row = document.getElementById("schemes");
+    if(!row || !row.children.length) return;
+    const hint = row.parentNode.querySelector(".swipehint");
+    let nav = document.getElementById("schemeNav");
+    if(!nav){
+      nav = document.createElement("div");
+      nav.className = "swipenav"; nav.id = "schemeNav";
+      nav.innerHTML = '<button class="sbtn" type="button" data-dir="-1">' + CHEV(-1) + "</button>"
+                    + '<button class="sbtn" type="button" data-dir="1">'  + CHEV(1)  + "</button>"
+                    + '<div class="sdots" id="sDots" aria-hidden="true"></div>';
+      (hint || row).after(nav);
+      nav.addEventListener("click", ev => {
+        const b = ev.target.closest("button"); if(!b) return;
+        const w = row.children[0].getBoundingClientRect().width + 12;
+        if(b.dataset.dir)
+          row.scrollBy({ left: w * (+b.dataset.dir), behavior: RMQ.matches ? "auto" : "smooth" });
+        else if(b.dataset.i)
+          row.scrollTo({ left: offsetOf(+b.dataset.i), behavior: RMQ.matches ? "auto" : "smooth" });
+      });
+      row.addEventListener("scroll", () => {
+        cancelAnimationFrame(nav._raf); nav._raf = requestAnimationFrame(state);
+      }, { passive: true });
+      addEventListener("resize", state, { passive: true });
+    }
+    const prev = nav.querySelector('[data-dir="-1"]'), next = nav.querySelector('[data-dir="1"]');
+    prev.setAttribute("aria-label", L ? "Previous scheme"   : "मागील योजना");
+    next.setAttribute("aria-label", L ? "Next scheme"       : "पुढील योजना");
+    const dots = nav.querySelector("#sDots");
+    if(dots.children.length !== row.children.length)
+      dots.innerHTML = [...row.children]
+        .map((_, i) => '<button type="button" tabindex="-1" data-i="' + i + '"></button>').join("");
+    state();
+
+    function offsetOf(i){
+      const c = row.children[i];
+      return c.getBoundingClientRect().left - row.getBoundingClientRect().left + row.scrollLeft;
+    }
+    function state(){
+      const over = row.scrollWidth - row.clientWidth;
+      nav.hidden = over < 6;                       /* nothing to slide: no controls */
+      if(nav.hidden) return;
+      prev.disabled = row.scrollLeft < 6;
+      next.disabled = row.scrollLeft > over - 6;
+      let best = 0, bd = Infinity;
+      [...row.children].forEach((_, i) => {
+        const d = Math.abs(offsetOf(i) - row.scrollLeft);
+        if(d < bd){ bd = d; best = i; }
+      });
+      [...dots.children].forEach((d, i) => d.setAttribute("aria-current", String(i === best)));
+    }
+  }
+
+  /* 4 · back to top */
+  function backToTop(){
+    let b = document.getElementById("toTop");
+    if(!b){
+      b = document.createElement("button");
+      b.id = "toTop"; b.className = "totop"; b.type = "button"; b.innerHTML = UP;
+      document.body.appendChild(b);
+      b.addEventListener("click", () =>
+        window.scrollTo({ top: 0, behavior: RMQ.matches ? "auto" : "smooth" }));
+      addEventListener("scroll", () =>
+        b.classList.toggle("on", window.scrollY > 640), { passive: true });
+    }
+    b.setAttribute("aria-label", L ? "Back to top" : "पृष्ठाच्या वरती जा");
+  }
+
+  window.motion = function(){
+    reveal();
+    slider();
+    backToTop();
+    const st = document.getElementById("stats");
+    if(st && st.classList.contains("in")) countUp();
+  };
+  /* honour a change of preference made while the page is open */
+  RMQ.addEventListener("change", () => location.reload());
+})();
+
 paint();
 setInterval(()=>{ NOTICES.forEach(n=>n.m++); if(!$("#detail").classList.contains("on")) paint(); }, 60000);
 </script>
