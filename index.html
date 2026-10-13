@@ -87,15 +87,20 @@ button{font-family:inherit;font-size:inherit;cursor:pointer}
 /* office bearers — names only, monogram in place of a photograph */
 .bearers{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
 .bearer{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);
-  padding:13px 11px 14px;text-align:center;transition:transform .2s cubic-bezier(.22,.61,.36,1),box-shadow .2s}
+  padding:16px 12px 15px;text-align:center;transition:transform .2s cubic-bezier(.22,.61,.36,1),box-shadow .2s}
 .bearer:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
-.bearer .portrait{position:relative;width:100%;max-width:116px;margin:0 auto 10px;
-  aspect-ratio:4/5;border-radius:9px;overflow:hidden;background:var(--primary-soft);
-  border:1px solid var(--line)}
+.bearer .portrait{position:relative;width:62px;margin:0 auto 9px;aspect-ratio:1;
+  border-radius:50%;overflow:hidden;background:var(--primary-soft);
+  border:1px solid color-mix(in srgb,var(--primary) 20%,transparent)}
+/* once a photograph is supplied the frame becomes a proper portrait */
+.bearer.haspic .portrait{width:100%;max-width:116px;aspect-ratio:4/5;border-radius:9px;
+  border-color:var(--line)}
 .bearer .portrait img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
   object-position:50% 18%;display:block}
 .bearer .mono{position:absolute;inset:0;display:grid;place-items:center;
-  font-family:var(--disp);font-size:2.3em;font-weight:800;color:var(--primary)}
+  font-family:var(--disp);font-size:1.5em;font-weight:800;color:var(--primary);
+  line-height:1;padding-bottom:.06em}
+.bearer.haspic .mono{font-size:2.3em;padding-bottom:0}
 .bearer.cmr .portrait{background:var(--accent-soft);border-color:var(--accent)}
 .bearer.cmr .mono{color:var(--accent)}
 .bearer .nm{font-weight:700;font-size:.93em;line-height:1.28}
@@ -941,16 +946,16 @@ const DEPTGROUPS=[
    s:[["वृक्ष संरक्षण व संगोपन विभाग","Tree Conservation and Care"]]},
 ];
 
-/* Portraits: drop images/bearer-1.jpg … bearer-6.jpg in, matching the order
-   below, then add  p:1  to that person's line. Without the flag the monogram
-   is shown and no image is requested. Supply at 400×500, under 60 KB. */
+/* Portraits: images/bearer-1.jpg … bearer-6.jpg, in the order below, supplied
+   by the Corporation from its own website. Remove  p:1  from a line to fall
+   back to the monogram; the card restyles itself either way. */
 const BEARERS=[
- {i:"दे",n:["श्री. देवेंद्र फडणवीस","Shri Devendra Fadnavis"],d:["माननीय मुख्यमंत्री","Hon'ble Chief Minister"]},
- {i:"ए",n:["श्री. एकनाथ शिंदे","Shri Eknath Shinde"],d:["माननीय उपमुख्यमंत्री","Hon'ble Deputy Chief Minister"]},
- {i:"सु",n:["श्रीमती सुनेत्रा अजित पवार","Smt. Sunetra Ajit Pawar"],d:["माननीय उपमुख्यमंत्री","Hon'ble Deputy Chief Minister"]},
- {i:"दी",n:["श्रीमती दीपमाला काळे","Smt. Deepmala Kale"],d:["माननीय महापौर","Hon'ble Mayor"]},
- {i:"म",n:["श्री. मनोज चौधरी","Shri Manoj Chaudhary"],d:["माननीय उपमहापौर","Hon'ble Deputy Mayor"]},
- {i:"आ",n:["श्री. आदित्य जिवने (भा.प्र.से.)","Shri Aditya Jiwane, I.A.S."],d:["मा. महानगरपालिका आयुक्त","Municipal Commissioner"],c:1},
+ {i:"दे",n:["श्री. देवेंद्र फडणवीस","Shri Devendra Fadnavis"],d:["माननीय मुख्यमंत्री","Hon'ble Chief Minister"], p:1},
+ {i:"ए",n:["श्री. एकनाथ शिंदे","Shri Eknath Shinde"],d:["माननीय उपमुख्यमंत्री","Hon'ble Deputy Chief Minister"], p:1},
+ {i:"सु",n:["श्रीमती सुनेत्रा अजित पवार","Smt. Sunetra Ajit Pawar"],d:["माननीय उपमुख्यमंत्री","Hon'ble Deputy Chief Minister"], p:1},
+ {i:"दी",n:["श्रीमती दीपमाला काळे","Smt. Deepmala Kale"],d:["माननीय महापौर","Hon'ble Mayor"], p:1},
+ {i:"म",n:["श्री. मनोज चौधरी","Shri Manoj Chaudhary"],d:["माननीय उपमहापौर","Hon'ble Deputy Mayor"], p:1},
+ {i:"आ",n:["श्री. आदित्य जिवने (भा.प्र.से.)","Shri Aditya Jiwane, I.A.S."],d:["मा. महानगरपालिका आयुक्त","Municipal Commissioner"],c:1, p:1},
 ];
 
 let L=0, current=null;
@@ -974,7 +979,7 @@ function paint(){
   const nw=NOTICES[0];
   $("#lbText").innerHTML=`${esc(nw.t[L])}<span class="tm">${esc(ago(nw.m))}</span>`;
   $("#lbAll").textContent=L?`All updates (${NOTICES.length})`:`सर्व सूचना (${dev(NOTICES.length)})`;
-  $("#bearerList").innerHTML=BEARERS.map((b,i)=>`<div class="bearer${b.c?" cmr":""}">
+  $("#bearerList").innerHTML=BEARERS.map((b,i)=>`<div class="bearer${b.c?" cmr":""}${b.p?" haspic":""}">
     <div class="portrait"><span class="mono" translate="no">${esc(b.i)}</span>${b.p?
       `<img src="images/bearer-${i+1}.jpg" alt="" loading="lazy" decoding="async">`:""}</div>
     <div class="nm" translate="no">${esc(b.n[L])}</div>

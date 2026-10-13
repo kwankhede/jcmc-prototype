@@ -81,22 +81,28 @@ credited anyway.
 These are placeholders in the sense that matters: the final site should carry
 the Corporation's own photographs, which is what the footer note says.
 
-### Still needed — six portraits
+### Office bearers
 
-The office bearers show monograms because no portrait exists for them under a
-licence that permits reuse. Ask the Corporation's public relations section for
-six photographs, 400 × 500, under 60 KB each. Save them as
-`images/bearer-1.jpg` … `bearer-6.jpg` in the order the cards appear (Chief
-Minister first, Commissioner last), then add `p:1` to that person's line in the
-`BEARERS` list near the bottom of `index.html`:
+All six portraits are in place, supplied by the Corporation's own website and
+cropped to the card's 4:5 frame with the eyes on the upper third.
 
-```js
-{i:"आ", n:[...], d:[...], c:1, p:1},
-```
+| File | Who |
+|---|---|
+| `bearer-1.jpg` | Chief Minister |
+| `bearer-2.jpg` | Deputy Chief Minister |
+| `bearer-3.jpg` | Deputy Chief Minister |
+| `bearer-4.jpg` | Mayor |
+| `bearer-5.jpg` | Deputy Mayor |
+| `bearer-6.jpg` | Municipal Commissioner |
 
-Until the flag is set the monogram is shown and no image is requested, so there
-are no missing-file errors in the server log. Frame each portrait head-and-
-shoulders with the eyes about a third down; the cards crop to 4:5.
+To replace one, drop in a new file at the same name — 320 × 400 or larger,
+head-and-shoulders. To fall back to the monogram instead, remove `p:1` from
+that person's line in the `BEARERS` list; the card restyles itself either way,
+from a photograph frame to a compact circular monogram, so a partly-filled row
+still looks deliberate.
+
+`bearer-5.jpg` came from a 122 × 153 source and is upscaled, so it is softer
+than the others. A better original would fix it.
 
 ## A note on page weight
 
