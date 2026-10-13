@@ -85,15 +85,21 @@ button{font-family:inherit;font-size:inherit;cursor:pointer}
 .ugroup .lbl{opacity:.82}
 
 /* office bearers — names only, monogram in place of a photograph */
-.bearers{display:grid;grid-template-columns:repeat(auto-fit,minmax(166px,1fr));gap:10px}
-.bearer{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px 14px 13px;
-  display:flex;gap:11px;align-items:center;box-shadow:var(--shadow)}
-.bearer .mono{width:42px;height:42px;flex:none;border-radius:50%;display:grid;place-items:center;
-  background:var(--primary-soft);border:1.5px solid var(--primary);color:var(--primary);
-  font-family:var(--disp);font-weight:800;font-size:1.12em;line-height:1}
-.bearer.cmr .mono{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
-.bearer .nm{font-weight:700;font-size:.95em;line-height:1.28}
-.bearer .dg{font-size:.78em;color:var(--muted);margin-top:2px;line-height:1.3}
+.bearers{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.bearer{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);
+  padding:13px 11px 14px;text-align:center;transition:transform .2s cubic-bezier(.22,.61,.36,1),box-shadow .2s}
+.bearer:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
+.bearer .portrait{position:relative;width:100%;max-width:116px;margin:0 auto 10px;
+  aspect-ratio:4/5;border-radius:9px;overflow:hidden;background:var(--primary-soft);
+  border:1px solid var(--line)}
+.bearer .portrait img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+  object-position:50% 18%;display:block}
+.bearer .mono{position:absolute;inset:0;display:grid;place-items:center;
+  font-family:var(--disp);font-size:2.3em;font-weight:800;color:var(--primary)}
+.bearer.cmr .portrait{background:var(--accent-soft);border-color:var(--accent)}
+.bearer.cmr .mono{color:var(--accent)}
+.bearer .nm{font-weight:700;font-size:.93em;line-height:1.28}
+.bearer .dg{font-size:.78em;color:var(--muted);margin-top:3px;line-height:1.3}
 
 /* live updates bar — prominent and current, with nothing in motion but the indicator */
 .livebar{background:var(--accent-soft);border-bottom:1px solid color-mix(in srgb,var(--accent) 26%,transparent)}
@@ -112,16 +118,33 @@ button{font-family:inherit;font-size:inherit;cursor:pointer}
 @media (max-width:900px){.herogrid{grid-template-columns:1fr;gap:18px}}
 .herophoto{margin:0;border-radius:var(--r);overflow:hidden;border:1px solid var(--line);
   box-shadow:var(--shadow);background:var(--surface2)}
-.herophoto img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover}
-.herophoto figcaption{font-size:.78em;color:var(--muted);padding:7px 11px;background:var(--surface)}
+.hslides{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.hslides::-webkit-scrollbar{display:none}
+.hslide{margin:0;flex:0 0 100%;scroll-snap-align:start}
+.hslide img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;background:var(--surface2)}
+.hslide figcaption{font-size:.78em;color:var(--muted);padding:7px 11px;background:var(--surface);
+  min-height:2.6em;display:flex;align-items:center}
+.herophoto .swipenav{margin:0;padding:0 11px 10px;background:var(--surface);border-top:1px solid var(--line)}
+.herophoto .swipenav .sbtn{width:30px;height:30px}
+.herophoto .swipenav .sbtn svg{width:15px;height:15px}
 @media (max-width:900px){.herophoto{display:none}}
+
+.govgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(224px,1fr));gap:11px}
+.govlink{display:flex;gap:11px;align-items:flex-start;background:var(--surface);
+  border:1px solid var(--line);border-radius:var(--r);padding:13px 14px;text-decoration:none;color:inherit;
+  transition:transform .2s cubic-bezier(.22,.61,.36,1),box-shadow .2s,border-color .2s}
+.govlink:hover{transform:translateY(-2px);box-shadow:var(--shadow);border-color:var(--primary)}
+.govlink .ic{color:var(--primary);flex:none;margin-top:1px}
+.govlink .n{font-weight:700;font-size:.92em;line-height:1.3}
+.govlink .u{font-size:.76em;color:var(--muted);margin-top:2px;word-break:break-all}
+.govlink .ext{margin-inline-start:auto;flex:none;color:var(--muted);font-size:.8em}
 
 .gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
 .shot{margin:0;border-radius:var(--r);overflow:hidden;border:1px solid var(--line);
   background:var(--surface);box-shadow:var(--shadow)}
 .shot img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;background:var(--surface2)}
 .shot figcaption{padding:9px 12px;font-size:.84em;font-weight:700;line-height:1.35}
-.shot figcaption span{display:block;font-weight:400;font-size:.88em;color:var(--muted);margin-top:2px}
+.shot figcaption>span+span{display:block;font-weight:400;font-size:.88em;color:var(--muted);margin-top:2px}
 
 /* masthead */
 header.mast{background:var(--surface);border-bottom:1px solid var(--line);position:relative}
@@ -295,7 +318,10 @@ footer a{color:var(--primary-ink)}
 footer h3{font-size:.8em;font-weight:800;letter-spacing:.12em;text-transform:uppercase;font-family:var(--ui);opacity:.86;margin-bottom:10px}
 footer ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:7px;font-size:.89em}
 .fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(192px,1fr));gap:24px}
-.fbot{margin-top:24px;padding-top:15px;border-top:1px solid rgba(255,255,255,.22);font-size:.81em;opacity:.9;
+.fcred{margin-top:20px;padding-top:13px;border-top:1px solid rgba(255,255,255,.22);
+  font-size:.74em;opacity:.82;line-height:1.55}
+.fcred span[data-t="fCredH"]{font-weight:700}
+.fbot{margin-top:14px;padding-top:15px;border-top:1px solid rgba(255,255,255,.22);font-size:.81em;opacity:.9;
   display:flex;gap:14px;flex-wrap:wrap;align-items:baseline}
 .badge{border:1px solid rgba(255,255,255,.4);border-radius:6px;padding:2px 9px;font-size:.92em;font-weight:700}
 
@@ -393,8 +419,8 @@ html{scroll-padding-top:88px}
     <img class="seal" src="images/logo.png" width="180" height="180" alt="" aria-hidden="true" fetchpriority="high">
   </picture>
   <div>
-    <div class="t1">जळगाव शहर महानगरपालिका</div>
-    <div class="t2">Jalgaon City Municipal Corporation</div>
+    <div class="t1" translate="no" class="notranslate">जळगाव शहर महानगरपालिका</div>
+    <div class="t2" translate="no">Jalgaon City Municipal Corporation</div>
     <div class="t3" data-t="state">महाराष्ट्र शासन · Government of Maharashtra</div>
   </div>
   <div class="est"><b data-t="estA">स्थापना २००३</b><br><span data-t="estB">साक्षर शहर
@@ -507,10 +533,17 @@ html{scroll-padding-top:88px}
       <p class="hint"><span data-t="tryA">हे करून पहा :</span> <code>gharpatti</code> · <code>property tax</code> · <code>मालमत्ता</code> — <span data-t="tryB">तिन्ही एकाच सेवेकडे नेतात.</span></p>
       <div id="results" role="region" aria-live="polite"></div>
       </div>
-      <figure class="herophoto">
-        <img src="images/hero.svg" width="880" height="550" alt="महानगरपालिका मुख्य इमारत">
-        <figcaption data-t="heroCap">महानगरपालिका मुख्य इमारत, शिवाजी नगर</figcaption>
-      </figure>
+      <div class="herophoto" id="heroSlider" role="group" aria-roledescription="slider"
+           aria-label="छायाचित्रे · Photographs">
+        <div class="hslides" id="heroSlides">
+          <figure class="hslide"><img src="images/slide-1.webp" width="800" height="500"
+            alt="" fetchpriority="high"><figcaption data-t="sl1">महानगरपालिका प्रशासकीय इमारत, जळगाव</figcaption></figure>
+          <figure class="hslide"><img src="images/slide-2.webp" width="800" height="500"
+            loading="lazy" alt=""><figcaption data-t="sl2">जळगाव शहर — रात्रीचे दृश्य</figcaption></figure>
+          <figure class="hslide"><img src="images/slide-3.webp" width="800" height="500"
+            loading="lazy" alt=""><figcaption data-t="sl3">जिल्हाधिकारी कार्यालय, जळगाव</figcaption></figure>
+        </div>
+      </div>
      </div>
     </div>
   </section>
@@ -520,17 +553,23 @@ html{scroll-padding-top:88px}
     <div class="bearers" id="bearerList"></div>
   </div></section>
 
+  <section class="band" id="govlinks"><div class="wrap">
+    <div class="sec-head"><h2 data-t="s10">महत्त्वाचे शासकीय दुवे</h2></div>
+    <div class="govgrid" id="govLinks"></div>
+    <p class="updated" data-t="upd5">हे दुवे बाह्य शासकीय संकेतस्थळांकडे नेतात. त्या संकेतस्थळांवरील आशयाची जबाबदारी संबंधित विभागाची आहे.</p>
+  </div></section>
+
   <section id="gallery"><div class="wrap">
     <div class="sec-head"><h2 data-t="s9">शहराची झलक</h2></div>
     <div class="gallery">
-      <figure class="shot"><img src="images/photo-1.svg" width="800" height="600" loading="lazy"
-        alt="" ><figcaption data-t="g1">महानगरपालिका भवन<span data-t="g1s">प्रशासकीय मुख्यालय</span></figcaption></figure>
-      <figure class="shot"><img src="images/photo-2.svg" width="800" height="600" loading="lazy"
-        alt="" ><figcaption data-t="g2">नागरी सुविधा<span data-t="g2s">उद्याने व सार्वजनिक जागा</span></figcaption></figure>
-      <figure class="shot"><img src="images/photo-3.svg" width="800" height="600" loading="lazy"
-        alt="" ><figcaption data-t="g3">चालू प्रकल्प<span data-t="g3s">पायाभूत सुविधा कामे</span></figcaption></figure>
-      <figure class="shot"><img src="images/photo-4.svg" width="800" height="600" loading="lazy"
-        alt="" ><figcaption data-t="g4">नागरिक सेवा केंद्र<span data-t="g4s">सेवा सुविधा केंद्रे</span></figcaption></figure>
+      <figure class="shot"><img src="images/photo-1.webp" width="640" height="480" loading="lazy"
+        alt="" ><figcaption><span data-t="g1">केळी उत्पादन</span><span data-t="g1s">अडगाव, जळगाव जिल्हा</span></figcaption></figure>
+      <figure class="shot"><img src="images/photo-2.webp" width="640" height="480" loading="lazy"
+        alt="" ><figcaption><span data-t="g2">शासकीय आयुर्वेद महाविद्यालय</span><span data-t="g2s">व रुग्णालय, जळगाव</span></figcaption></figure>
+      <figure class="shot"><img src="images/photo-3.webp" width="640" height="480" loading="lazy"
+        alt="" ><figcaption><span data-t="g3">जळगाव जंक्शन रेल्वे स्थानक</span><span data-t="g3s">मध्य रेल्वे</span></figcaption></figure>
+      <figure class="shot"><img src="images/photo-4.webp" width="640" height="480" loading="lazy"
+        alt="" ><figcaption><span data-t="g4">जळगाव विमानतळ</span><span data-t="g4s">हवाई वाहतूक</span></figcaption></figure>
     </div>
   </div></section>
 
@@ -635,6 +674,8 @@ html{scroll-padding-top:88px}
       <li data-t="fD4">महाटेंडर्स — mahatenders.gov.in</li>
     </ul></div>
   </div>
+  <p class="fcred"><span data-t="fCredH">छायाचित्र श्रेय</span> — विकिमीडिया कॉमन्स · Wikimedia Commons:
+    Hemantghotkar1 (CC BY-SA 4.0) · HongYu HenzaiSuru (CC0) · Amol Pandharkar (CC0) · HongYu HenzaiSuru (CC BY-SA 4.0) · Anup Sadi (CC BY-SA 4.0) · Hemant Ghotkar (CC BY-SA 4.0). <span data-t="fCredN">नमुन्यापुरती छायाचित्रे; अंतिम संकेतस्थळावर महानगरपालिकेची स्वतःची छायाचित्रे वापरली जातील.</span></p>
   <p class="fbot"><span data-t="fBot">प्रत्येक पृष्ठावर अखेरचा अद्ययावत दिनांक व जबाबदार विभाग दर्शविला जातो.</span>
     <span class="badge">GIGW 3.0</span><span class="badge">WCAG 2.1 AA</span><span class="badge" data-t="fBadge">मराठी प्रथम</span><span class="badge" data-t="fProto">संकल्पचित्र नमुना · Prototype</span></p>
 </div></footer>
@@ -658,11 +699,16 @@ const T={
  s4:["विभाग","Departments"], s5:["योजना व प्रकल्प","Schemes and projects"],
  s6:["एका दृष्टिक्षेपात जळगाव","Jalgaon at a glance"], s7:["तक्रार व मदत क्रमांक","Complaint and helpline numbers"],
  s9:["शहराची झलक","The city at a glance"],
- heroCap:["महानगरपालिका मुख्य इमारत, शिवाजी नगर","Corporation headquarters, Shivaji Nagar"],
- g1:["महानगरपालिका भवन","Corporation building"], g1s:["प्रशासकीय मुख्यालय","Administrative headquarters"],
- g2:["नागरी सुविधा","Civic amenities"], g2s:["उद्याने व सार्वजनिक जागा","Parks and public spaces"],
- g3:["चालू प्रकल्प","Works in progress"], g3s:["पायाभूत सुविधा कामे","Infrastructure projects"],
- g4:["नागरिक सेवा केंद्र","Citizen service centre"], g4s:["सेवा सुविधा केंद्रे","Service facility centres"],
+ s10:["महत्त्वाचे शासकीय दुवे","Important government links"],
+ upd5:["हे दुवे बाह्य शासकीय संकेतस्थळांकडे नेतात. त्या संकेतस्थळांवरील आशयाची जबाबदारी संबंधित विभागाची आहे.",
+       "These links lead to external government websites. Responsibility for their content rests with the department concerned."],
+ sl1:["महानगरपालिका प्रशासकीय इमारत, जळगाव","Corporation administrative building, Jalgaon"],
+ sl2:["जळगाव शहर — रात्रीचे दृश्य","Jalgaon city by night"],
+ sl3:["जिल्हाधिकारी कार्यालय, जळगाव","District Collectorate, Jalgaon"],
+ g1:["केळी उत्पादन","Banana cultivation"], g1s:["अडगाव, जळगाव जिल्हा","Adgaon, Jalgaon district"],
+ g2:["शासकीय आयुर्वेद महाविद्यालय","Government Ayurvedic College"], g2s:["व रुग्णालय, जळगाव","and Hospital, Jalgaon"],
+ g3:["जळगाव जंक्शन रेल्वे स्थानक","Jalgaon Junction railway station"], g3s:["मध्य रेल्वे","Central Railway"],
+ g4:["जळगाव विमानतळ","Jalgaon Airport"], g4s:["हवाई वाहतूक","Air connectivity"],
  s8:["पदाधिकारी व आयुक्त","Office bearers and the Commissioner"],
  qlH:["जलद दुवे","Quick links"],
  lbLive:["थेट","Live"],
@@ -694,6 +740,9 @@ const T={
  fD2:["महाराष्ट्र शासन","Government of Maharashtra"],
  fD3:["आपले सरकार सेवा हक्क पोर्टल","Aaple Sarkar Right to Service portal"],
  fD4:["महाटेंडर्स — mahatenders.gov.in","MahaTenders — mahatenders.gov.in"],
+ fCredH:["छायाचित्र श्रेय","Photograph credits"],
+ fCredN:["नमुन्यापुरती छायाचित्रे; अंतिम संकेतस्थळावर महानगरपालिकेची स्वतःची छायाचित्रे वापरली जातील.",
+         "Photographs used for the prototype only; the Corporation's own photographs will be used on the final site."],
  fBot:["प्रत्येक पृष्ठावर अखेरचा अद्ययावत दिनांक व जबाबदार विभाग दर्शविला जातो.",
        "Every page shows the date it was last updated and the department responsible."],
  fBadge:["मराठी प्रथम","Marathi first"],
@@ -733,7 +782,7 @@ const P={ // icon paths
 const ic=(k,c)=>`<svg class="ic ${c||""}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${P[k]||""}</svg>`;
 
 const NAV=[["सेवा","Services","#main"],["सूचना","Notices","#notices"],["निविदा","Tenders","#tenders"],
- ["पदाधिकारी","Office bearers","#bearers"],["शहर","The city","#gallery"],["पारदर्शकता","Transparency","#transparency"],["विभाग","Departments","#depts"],
+ ["पदाधिकारी","Office bearers","#bearers"],["शहर","The city","#gallery"],["शासकीय दुवे","Government links","#govlinks"],["पारदर्शकता","Transparency","#transparency"],["विभाग","Departments","#depts"],
  ["माहिती अधिकार","RTI","#transparency"],["पदभरती","Recruitment","#notices"],["संपर्क","Contact","#contact"]];
 
 const SERVICES=[
@@ -822,6 +871,14 @@ const NOTICES=[
 const ALERTS=[
  {h:["अनधिकृत फलकांची तक्रार","Report an unauthorised hoarding"],m:["टोल फ्री १८००-२३३-११६६ · व्हॉट्सअ‍ॅप व एसएमएसद्वारेही","Toll free 1800-233-1166 · also by WhatsApp and SMS"],i:"megaphone"},
 ];
+const GOVLINKS=[
+ {i:"doc", n:["भारताचे राष्ट्रीय पोर्टल","National Portal of India"], u:"https://www.india.gov.in"},
+ {i:"people", n:["महाराष्ट्र शासन","Government of Maharashtra"], u:"https://www.maharashtra.gov.in"},
+ {i:"doc", n:["आपले सरकार — सेवा हक्क","Aaple Sarkar — Right to Services"], u:"https://aaplesarkar.mahaonline.gov.in"},
+ {i:"tax", n:["महाटेंडर्स — ई-निविदा","MahaTenders — e-Tendering"], u:"https://mahatenders.gov.in"},
+ {i:"megaphone", n:["मायगव्ह","MyGov"], u:"https://www.mygov.in"},
+ {i:"waste", n:["स्वच्छ भारत अभियान (नागरी)","Swachh Bharat Mission (Urban)"], u:"https://swachhbharaturban.gov.in"},
+];
 const QL=[["नागरिकांची सनद","Citizen's charter","doc"],["महासभा कार्यवृत्त","General Body minutes","people"],
  ["स्थायी समिती ठराव","Standing Committee resolutions","doc"],["लेखापरीक्षित लेखे","Audited accounts","budget"],
  ["विकास आराखडा नकाशे","Development plan maps","map"],["विकास नियंत्रण नियमावली","Development control rules","plan"],
@@ -881,6 +938,9 @@ const DEPTGROUPS=[
    s:[["वृक्ष संरक्षण व संगोपन विभाग","Tree Conservation and Care"]]},
 ];
 
+/* Portraits: drop images/bearer-1.jpg … bearer-6.jpg in, matching the order
+   below, then add  p:1  to that person's line. Without the flag the monogram
+   is shown and no image is requested. Supply at 400×500, under 60 KB. */
 const BEARERS=[
  {i:"दे",n:["श्री. देवेंद्र फडणवीस","Shri Devendra Fadnavis"],d:["माननीय मुख्यमंत्री","Hon'ble Chief Minister"]},
  {i:"ए",n:["श्री. एकनाथ शिंदे","Shri Eknath Shinde"],d:["माननीय उपमुख्यमंत्री","Hon'ble Deputy Chief Minister"]},
@@ -911,14 +971,19 @@ function paint(){
   const nw=NOTICES[0];
   $("#lbText").innerHTML=`${esc(nw.t[L])}<span class="tm">${esc(ago(nw.m))}</span>`;
   $("#lbAll").textContent=L?`All updates (${NOTICES.length})`:`सर्व सूचना (${dev(NOTICES.length)})`;
-  $("#bearerList").innerHTML=BEARERS.map(b=>`<div class="bearer${b.c?" cmr":""}">
-    <div class="mono" aria-hidden="true">${esc(b.i)}</div>
-    <div><div class="nm">${esc(b.n[L])}</div><div class="dg">${esc(b.d[L])}</div></div></div>`).join("");
+  $("#bearerList").innerHTML=BEARERS.map((b,i)=>`<div class="bearer${b.c?" cmr":""}">
+    <div class="portrait"><span class="mono" translate="no">${esc(b.i)}</span>${b.p?
+      `<img src="images/bearer-${i+1}.jpg" alt="" loading="lazy" decoding="async">`:""}</div>
+    <div class="nm" translate="no">${esc(b.n[L])}</div>
+    <div class="dg">${esc(b.d[L])}</div></div>`).join("");
   $("#alerts").innerHTML=ALERTS.map(a=>`<div class="alertcard">${ic(a.i)}<div><div class="h">${esc(a.h[L])}</div>
     <div class="m">${esc(a.m[L])}</div></div></div>`).join("");
   $("#noticeList").innerHTML=NOTICES.map(n=>`<li><span class="tag ${n.c}">${esc(n.k[L])}</span>
     <div class="bd"><div class="ttl">${esc(n.t[L])}</div>
     <div class="meta"><span>${esc(ago(n.m))}</span><span>·</span><span>${esc(n.d[L])}</span></div></div></li>`).join("");
+  $("#govLinks").innerHTML=GOVLINKS.map(g=>`<a class="govlink" href="${g.u}" target="_blank" rel="noopener noreferrer">
+    ${ic(g.i)}<div><div class="n">${esc(g.n[L])}</div><div class="u">${esc(g.u.replace(/^https:\/\//,""))}</div></div>
+    <span class="ext" aria-hidden="true">↗</span></a>`).join("");
   $("#qls").innerHTML=QL.map(q=>`<a class="ql" href="#transparency">${ic(q[2])}<span>${esc(L?q[1]:q[0])}</span></a>`).join("");
   $("#schemes").innerHTML=SCHEMES.map(s=>`<div class="scheme">${ic(s.i)}<div class="nm">${esc(s.n[L])}</div>
     <div class="ds">${esc(s.d[L])}</div><div><span class="tag g">${esc(s.k[L])}</span></div></div>`).join("");
@@ -1050,26 +1115,28 @@ $("#hc").onclick=()=>{ const on=document.documentElement.getAttribute("data-hc")
     });
   }
 
-  /* 3 · slider — the visitor moves it; it never moves itself */
-  function slider(){
-    const row = document.getElementById("schemes");
+  /* 3 · sliders — the visitor moves them; they never move themselves */
+  function slider(rowId, navId, labels, gap){
+    const row = document.getElementById(rowId);
     if(!row || !row.children.length) return;
-    const hint = row.parentNode.querySelector(".swipehint");
-    let nav = document.getElementById("schemeNav");
+    let nav = document.getElementById(navId);
     if(!nav){
       nav = document.createElement("div");
-      nav.className = "swipenav"; nav.id = "schemeNav";
+      nav.className = "swipenav"; nav.id = navId;
       nav.innerHTML = '<button class="sbtn" type="button" data-dir="-1">' + CHEV(-1) + "</button>"
                     + '<button class="sbtn" type="button" data-dir="1">'  + CHEV(1)  + "</button>"
-                    + '<div class="sdots" id="sDots" aria-hidden="true"></div>';
-      (hint || row).after(nav);
+                    + '<div class="sdots" aria-hidden="true"></div>';
+      const hint = row.parentNode.querySelector(".swipehint");
+      (hint && hint.previousElementSibling === row ? hint : row).after(nav);
       nav.addEventListener("click", ev => {
         const b = ev.target.closest("button"); if(!b) return;
-        const w = row.children[0].getBoundingClientRect().width + 12;
-        if(b.dataset.dir)
-          row.scrollBy({ left: w * (+b.dataset.dir), behavior: RMQ.matches ? "auto" : "smooth" });
-        else if(b.dataset.i)
-          row.scrollTo({ left: offsetOf(+b.dataset.i), behavior: RMQ.matches ? "auto" : "smooth" });
+        const how = RMQ.matches ? "auto" : "smooth";
+        if(b.dataset.dir){
+          const w = row.children[0].getBoundingClientRect().width + (gap || 0);
+          row.scrollBy({ left: w * (+b.dataset.dir), behavior: how });
+        } else if(b.dataset.i !== undefined){
+          row.scrollTo({ left: offsetOf(+b.dataset.i), behavior: how });
+        }
       });
       row.addEventListener("scroll", () => {
         cancelAnimationFrame(nav._raf); nav._raf = requestAnimationFrame(state);
@@ -1077,9 +1144,9 @@ $("#hc").onclick=()=>{ const on=document.documentElement.getAttribute("data-hc")
       addEventListener("resize", state, { passive: true });
     }
     const prev = nav.querySelector('[data-dir="-1"]'), next = nav.querySelector('[data-dir="1"]');
-    prev.setAttribute("aria-label", L ? "Previous scheme"   : "मागील योजना");
-    next.setAttribute("aria-label", L ? "Next scheme"       : "पुढील योजना");
-    const dots = nav.querySelector("#sDots");
+    prev.setAttribute("aria-label", labels[L][0]);
+    next.setAttribute("aria-label", labels[L][1]);
+    const dots = nav.querySelector(".sdots");
     if(dots.children.length !== row.children.length)
       dots.innerHTML = [...row.children]
         .map((_, i) => '<button type="button" tabindex="-1" data-i="' + i + '"></button>').join("");
@@ -1121,7 +1188,10 @@ $("#hc").onclick=()=>{ const on=document.documentElement.getAttribute("data-hc")
 
   window.motion = function(){
     reveal();
-    slider();
+    slider("schemes", "schemeNav", [["मागील योजना","पुढील योजना"],
+                                    ["Previous scheme","Next scheme"]], 12);
+    slider("heroSlides", "heroNav", [["मागील छायाचित्र","पुढील छायाचित्र"],
+                                     ["Previous photograph","Next photograph"]], 0);
     backToTop();
     const st = document.getElementById("stats");
     if(st && st.classList.contains("in")) countUp();

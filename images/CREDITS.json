@@ -1,0 +1,44 @@
+[
+ {
+  "slot": "slide-1",
+  "artist": "Hemantghotkar1",
+  "licence": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Jalgaon_Municipal_Corporation.jpg"
+ },
+ {
+  "slot": "slide-2",
+  "artist": "HongYu HenzaiSuru",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Jalgaon_skyline.jpg"
+ },
+ {
+  "slot": "slide-3",
+  "artist": "HongYu HenzaiSuru",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Jalgaon_District_Office.jpg"
+ },
+ {
+  "slot": "photo-1",
+  "artist": "Amol Pandharkar",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Jalgaon_Banana_Farm_at_Adgaon_in_Jalgaon.jpg"
+ },
+ {
+  "slot": "photo-2",
+  "artist": "HongYu HenzaiSuru",
+  "licence": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Govt._Ayurved_College_%26_Hospital,Jalgaon.jpg"
+ },
+ {
+  "slot": "photo-3",
+  "artist": "Anup Sadi",
+  "licence": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Jalgaon_Junction_railway_station_(1).jpg"
+ },
+ {
+  "slot": "photo-4",
+  "artist": "Hemant Ghotkar",
+  "licence": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Jalgaon_Airport.jpg"
+ }
+]

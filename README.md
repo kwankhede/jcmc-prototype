@@ -7,7 +7,8 @@ One static page. No build step, no dependencies, no framework.
 | `index.html` | The prototype site — markup, styles and script in one file |
 | `images/logo.png`, `images/logo.webp` | The Corporation's emblem, as supplied |
 | `images/favicon.png` | Browser tab icon, cut from the same artwork |
-| `images/hero.svg`, `images/photo-1..4.svg` | Placeholders — replace with photographs |
+| `images/slide-1..3.svg` | Hero slider placeholders — replace with photographs |
+| `images/photo-1..4.svg` | City band placeholders — replace with photographs |
 | `netlify.toml` | Security headers and cache policy |
 | `robots.txt` | Keeps the prototype out of search engines |
 
@@ -22,7 +23,8 @@ Three pieces of movement, all of them responses to something the visitor did:
 
 - sections fade up as they are scrolled to, once each, never reversed
 - the five city figures count up the first time they come into view
-- the schemes row is a slider the visitor drives, with previous, next and dots
+- the schemes row and the hero photographs are sliders the visitor drives,
+  each with previous, next and position dots
 
 Nothing rotates on its own, nothing loops, nothing scrolls by itself, and nothing
 can be missed by waiting. Every control is a real button reachable by keyboard.
@@ -54,19 +56,77 @@ live `jcmc.gov.in`.
 The **संकल्पचित्र नमुना · Prototype** badge in the footer. It is the only thing on
 the page telling a reader this is not the live site.
 
-## Replacing the placeholder images
+## Photographs
 
-Keep the file names and the dimensions:
+The city photographs are real, and openly licensed. Each one was downloaded
+from Wikimedia Commons under CC0 or CC BY-SA 4.0, re-encoded to the slot size,
+and credited in the footer. Nothing is hot-linked, and nothing came from image
+search, social media or another vendor's site.
 
-| File | Size | Target weight |
+| Slot | Showing | Licence |
 |---|---|---|
-| `images/hero.svg` → `hero.webp` | 880 × 550 | ≤ 120 KB |
-| `images/photo-1..4.svg` → `.webp` | 800 × 600 | ≤ 70 KB each |
+| `slide-1.webp` | Corporation administrative building | CC BY-SA 4.0, Hemantghotkar1 |
+| `slide-2.webp` | Jalgaon city by night | CC0, HongYu HenzaiSuru |
+| `slide-3.webp` | District Collectorate | CC0, HongYu HenzaiSuru |
+| `photo-1.webp` | Banana cultivation, Adgaon | CC0, Amol Pandharkar |
+| `photo-2.webp` | Govt. Ayurvedic College and Hospital | CC BY-SA 4.0, HongYu HenzaiSuru |
+| `photo-3.webp` | Jalgaon Junction railway station | CC BY-SA 4.0, Anup Sadi |
+| `photo-4.webp` | Jalgaon Airport | CC BY-SA 4.0, Hemant Ghotkar |
 
-Then update the `src` attributes in `index.html`. Export WebP at about 75%.
+`images/CREDITS.json` holds the full record, including the Commons page for
+each file. **If a photograph is replaced, remove its line from the footer
+credit.** The CC BY-SA ones require attribution; the CC0 ones do not, but are
+credited anyway.
+
+These are placeholders in the sense that matters: the final site should carry
+the Corporation's own photographs, which is what the footer note says.
+
+### Still needed — six portraits
+
+The office bearers show monograms because no portrait exists for them under a
+licence that permits reuse. Ask the Corporation's public relations section for
+six photographs, 400 × 500, under 60 KB each. Save them as
+`images/bearer-1.jpg` … `bearer-6.jpg` in the order the cards appear (Chief
+Minister first, Commissioner last), then add `p:1` to that person's line in the
+`BEARERS` list near the bottom of `index.html`:
+
+```js
+{i:"आ", n:[...], d:[...], c:1, p:1},
+```
+
+Until the flag is set the monogram is shown and no image is requested, so there
+are no missing-file errors in the server log. Frame each portrait head-and-
+shoulders with the eyes about a third down; the cards crop to 4:5.
+
+## A note on page weight
+
+About 760 KB over the wire — above the 500 KB ceiling in the tender. Roughly
+360 KB is fonts and 340 KB is photographs.
+
+The production site closes both gaps, and the prototype deliberately does not:
+
+- **Fonts self-hosted and subset** to the glyphs in use, taking 360 KB to under
+  100 KB and stopping every visitor's IP address reaching Google.
+- **Responsive images** — `srcset` serving a 400 px file to a phone instead of
+  the single 800 px file this prototype serves to everyone. On the real site
+  these are generated per upload by the image pipeline.
+
+Neither is worth building into a static demo, but both are commitments in the
+tender, so the number above should not be read as the production figure.
 
 ## Editing
 
 Colours and fonts are CSS custom properties in the `:root` block at the top of
 `index.html`, so a theme change is a few lines in one place. All Marathi and
 English strings live in the `T` object in the script, one key per string.
+
+## Officials' names and browser translation
+
+Chrome offers to translate this page because it is marked `lang="mr"`, and its
+machine translation turns दीपमाला काळे into "Deepma's black". Proper nouns are
+therefore marked `translate="no"` — the Corporation's name in the masthead and
+every office bearer's name and monogram. The rest of the page stays
+translatable, which someone who reads neither Marathi nor English still needs.
+
+**Add `translate="no"` to any new proper noun** — a ward name, an officer, a
+scheme title with a person's name in it. Nothing else needs it.
