@@ -106,8 +106,14 @@ than the others. A better original would fix it.
 
 ## A note on page weight
 
-About 760 KB over the wire — above the 500 KB ceiling in the tender. Roughly
-360 KB is fonts and 340 KB is photographs.
+About 680 KB over the wire — above the 500 KB ceiling in the tender. Roughly
+210 KB is fonts and 450 KB is images.
+
+Typography is Noto Serif Devanagari for headings and Noto Sans Devanagari for
+everything else — one weight of the serif, two of the sans. **Nothing in the
+stylesheet may ask for a weight the font link does not request**, or the browser
+fakes it, and synthetic bold in Devanagari thickens strokes without respecting
+conjuncts. That is why every rule uses 400 or 700 and none uses 800.
 
 The production site closes both gaps, and the prototype deliberately does not:
 
