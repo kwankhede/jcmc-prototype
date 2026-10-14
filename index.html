@@ -111,10 +111,28 @@ button{font-family:inherit;font-size:inherit;cursor:pointer}
 .livebar .wrap{display:flex;gap:12px;align-items:center;padding-block:9px;font-size:.88em}
 .lb-tag{display:inline-flex;gap:7px;align-items:center;flex:none;font-size:.78em;font-weight:800;
   letter-spacing:.12em;text-transform:uppercase;color:var(--alert)}
-.lb-txt{flex:1;min-width:0;color:var(--ink);text-decoration:none;font-weight:700;
-  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.lb-txt:hover{color:var(--primary)}
-.lb-txt .tm{color:var(--muted);font-weight:700;margin-left:9px;font-size:.92em}
+.lb-marquee{flex:1;min-width:0;overflow:hidden;position:relative}
+.lb-marquee::before,.lb-marquee::after{content:"";position:absolute;top:0;bottom:0;width:18px;z-index:1;
+  pointer-events:none}
+.lb-marquee::before{left:0;background:linear-gradient(90deg,var(--accent-soft),transparent)}
+.lb-marquee::after{right:0;background:linear-gradient(270deg,var(--accent-soft),transparent)}
+.lb-track{display:inline-flex;white-space:nowrap;will-change:transform;
+  animation:lbroll var(--lbdur,44s) linear infinite}
+/* three ways the motion stops: the button, the pointer, and the system setting */
+.lb-track.paused{animation-play-state:paused}
+.livebar:hover .lb-track,.livebar:focus-within .lb-track{animation-play-state:paused}
+@keyframes lbroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.lb-item{display:inline-flex;align-items:baseline;gap:9px;font-weight:700;color:var(--ink);
+  padding-right:34px;position:relative}
+.lb-item::after{content:"·";position:absolute;right:14px;color:var(--accent);font-weight:700}
+.lb-item .tm{color:var(--muted);font-weight:700;font-size:.92em}
+.lb-pause{flex:none;width:25px;height:25px;border-radius:50%;cursor:pointer;display:grid;place-items:center;
+  border:1px solid color-mix(in srgb,var(--accent) 42%,transparent);background:var(--surface);color:var(--accent);
+  transition:background .18s,border-color .18s}
+.lb-pause:hover{background:var(--accent-soft);border-color:var(--accent)}
+.lb-pause svg{width:10px;height:10px}
+/* nothing is moving, so a control to stop it would be a button that lies */
+@media (prefers-reduced-motion:reduce){.lb-track{animation:none}.lb-pause{display:none}}
 .lb-all{flex:none;font-weight:700;font-size:.86em;text-decoration:none;color:var(--accent);white-space:nowrap}
 @media (max-width:560px){.lb-all{display:none}}
 
@@ -440,7 +458,8 @@ html{scroll-padding-top:88px}
 
 <div class="livebar"><div class="wrap">
   <span class="lb-tag"><span class="dot" aria-hidden="true"></span><span data-t="lbLive">थेट</span></span>
-  <a class="lb-txt" href="#notices" id="lbText"></a>
+  <div class="lb-marquee" id="lbMarquee"><div class="lb-track" id="lbTrack" aria-hidden="true"></div></div>
+  <button class="lb-pause" id="lbPause" type="button" aria-pressed="false"></button>
   <a class="lb-all" href="#notices" id="lbAll"></a>
 </div></div>
 
@@ -976,8 +995,7 @@ function paint(){
   $("#nav").innerHTML=NAV.map((n,i)=>`<li><a href="${n[2]}"${i===0?' aria-current="page"':''}>${esc(L?n[1]:n[0])}</a></li>`).join("");
   $("#tiles").innerHTML=SERVICES.map(s=>`<a class="tile" href="#s-${s.id}" data-svc="${s.id}">${ic(s.icon)}
     <span class="nm">${esc(s.n[L])}</span><span class="rt">${L?"RTS ":"लोकसेवा हक्क "}${esc(s.rts[L])}</span></a>`).join("");
-  const nw=NOTICES[0];
-  $("#lbText").innerHTML=`${esc(nw.t[L])}<span class="tm">${esc(ago(nw.m))}</span>`;
+  ticker();
   $("#lbAll").textContent=L?`All updates (${NOTICES.length})`:`सर्व सूचना (${dev(NOTICES.length)})`;
   $("#bearerList").innerHTML=BEARERS.map((b,i)=>`<div class="bearer${b.c?" cmr":""}${b.p?" haspic":""}">
     <div class="portrait"><span class="mono" translate="no">${esc(b.i)}</span>${b.p?
@@ -1011,6 +1029,70 @@ function paint(){
   if($("#detail").classList.contains("on")) openSvc(current,true);
   search();
   if(window.motion) window.motion();
+}
+
+/* ── the notice ticker ───────────────────────────────────────────────────────
+   WCAG 2.1 SC 2.2.2 permits moving content when the visitor can stop it. The
+   button below is that mechanism: real, keyboard-reachable, and remembered
+   between visits. The strip holds no links, because a link that slides away
+   under the thumb is a worse problem than the one the ticker solves — the
+   notices are listed in full, static, in the section it points at. */
+const PAUSE_ICON = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">'
+  + '<rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>';
+const PLAY_ICON  = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">'
+  + '<path d="M8 5l11 7-11 7V5z"/></svg>';
+
+let tickerFor = null;                       /* which language the strip was built in */
+
+function tickerStopped(){
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches) return true;
+  try { return localStorage.getItem("jcmc-ticker") === "paused"; } catch(e){ return false; }
+}
+
+function ticker(){
+  const track = $("#lbTrack"), btn = $("#lbPause");
+  if(!track || !btn) return;
+
+  if(tickerFor !== L){                      /* rebuild only when the language changes */
+    tickerFor = L;
+    const one = NOTICES.map(n =>
+      `<span class="lb-item">${esc(n.t[L])}<span class="tm">${esc(ago(n.m))}</span></span>`).join("");
+    track.innerHTML = one + one;            /* twice, so -50% returns to the start */
+    requestAnimationFrame(() => {           /* pace it by length, not by a fixed time */
+      const px = track.scrollWidth / 2;
+      track.style.setProperty("--lbdur", Math.max(24, Math.round(px / 55)) + "s");
+    });
+  } else {
+    /* the minute tick only moves the timestamps; replacing them in place keeps
+       the strip from jumping back to the beginning every sixty seconds */
+    const spans = track.querySelectorAll(".lb-item .tm");
+    NOTICES.forEach((n, i) => {
+      if(spans[i])                spans[i].textContent = ago(n.m);
+      if(spans[i + NOTICES.length]) spans[i + NOTICES.length].textContent = ago(n.m);
+    });
+  }
+
+  if(!btn.dataset.wired){
+    btn.dataset.wired = "1";
+    btn.addEventListener("click", () => {
+      const nowPaused = !track.classList.contains("paused");
+      setTickerState(nowPaused);
+      try { localStorage.setItem("jcmc-ticker", nowPaused ? "paused" : "running"); } catch(e){}
+    });
+    setTickerState(tickerStopped());        /* reduced motion, or a remembered choice */
+  } else {
+    setTickerState(track.classList.contains("paused"));   /* refresh the bilingual label */
+  }
+}
+
+function setTickerState(paused){
+  const track = $("#lbTrack"), btn = $("#lbPause");
+  track.classList.toggle("paused", paused);
+  btn.innerHTML = paused ? PLAY_ICON : PAUSE_ICON;
+  btn.setAttribute("aria-pressed", String(paused));
+  btn.setAttribute("aria-label", paused
+    ? (L ? "Resume the scrolling notices" : "सूचना पुन्हा सुरू करा")
+    : (L ? "Pause the scrolling notices"  : "सूचना थांबवा"));
 }
 
 function search(){
