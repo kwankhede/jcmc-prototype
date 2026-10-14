@@ -324,7 +324,23 @@ ul.rows li:first-child{border-top:0}
 
 footer{background:var(--primary);color:var(--primary-ink)}
 footer .wrap{padding-block:30px}
-footer a{color:var(--primary-ink)}
+footer a{color:var(--primary-ink);text-decoration:underline;text-underline-offset:2px;
+  text-decoration-thickness:1px;text-decoration-color:rgba(255,255,255,.42);transition:text-decoration-color .18s}
+footer a:hover{text-decoration-color:currentColor}
+.fnote{font-size:.8em;opacity:.7;margin:9px 0 0;line-height:1.5}
+
+/* ownership, Web Information Manager and last-updated date — all three are
+   GIGW requirements that belong in the footer of every page */
+.fmeta{display:grid;grid-template-columns:1.9fr 1.1fr .9fr;gap:24px;margin-top:24px;padding-top:17px;
+  border-top:1px solid rgba(255,255,255,.22);font-size:.85em}
+@media (max-width:820px){.fmeta{grid-template-columns:1fr;gap:15px}}
+.fmeta .k{font-size:.82em;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
+  opacity:.72;margin-bottom:5px}
+.fmeta .v{line-height:1.55}
+.fmeta time{font-variant-numeric:tabular-nums}
+/* a field the Corporation must fill, marked as such rather than left blank */
+.fmeta .fill{display:block;border-bottom:1px dashed rgba(255,255,255,.55);
+  padding-bottom:4px;opacity:.85;max-width:30ch}
 footer h3{font-size:.8em;font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-family:var(--ui);opacity:.86;margin-bottom:10px}
 footer ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:7px;font-size:.89em}
 .fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(192px,1fr));gap:24px}
@@ -673,21 +689,38 @@ html{scroll-padding-top:88px}
       <li data-t="fB1">स्वामित्व हक्क धोरण</li><li data-t="fB2">गोपनीयता धोरण</li>
       <li data-t="fB3">दुवा जोडणी धोरण</li><li data-t="fB4">अटी व शर्ती</li>
       <li data-t="fB5">सुलभता विवरणपत्र</li><li data-t="fB6">आशय पुनरावलोकन व संग्रहण</li>
-    </ul></div>
+    </ul>
+    <p class="fnote" data-t="fBNote">ही धोरणे महानगरपालिकेच्या मान्यतेनंतर प्रसिद्ध केली जातील.</p></div>
     <div><h3 data-t="fC">मदत</h3><ul>
       <li data-t="fC1">साइटमॅप</li><li data-t="fC2">मदत</li>
       <li data-t="fC3">Screen reader प्रवेश</li><li data-t="fC4">वारंवार विचारले जाणारे प्रश्न</li>
       <li data-t="fC5">अभिप्राय</li><li data-t="fC6">नागरिकांची सनद</li>
     </ul></div>
     <div><h3 data-t="fD">शासकीय दुवे</h3><ul>
-      <li data-t="fD1">भारताचे राष्ट्रीय पोर्टल — india.gov.in</li>
-      <li data-t="fD2">महाराष्ट्र शासन</li><li data-t="fD3">आपले सरकार सेवा हक्क पोर्टल</li>
-      <li data-t="fD4">महाटेंडर्स — mahatenders.gov.in</li>
-    </ul></div>
+      <li><a href="https://www.india.gov.in" target="_blank" rel="noopener noreferrer" data-t="fD1">भारताचे राष्ट्रीय पोर्टल — india.gov.in</a></li>
+      <li><a href="https://www.maharashtra.gov.in" target="_blank" rel="noopener noreferrer" data-t="fD2">महाराष्ट्र शासन</a></li>
+      <li><a href="https://aaplesarkar.mahaonline.gov.in" target="_blank" rel="noopener noreferrer" data-t="fD3">आपले सरकार सेवा हक्क पोर्टल</a></li>
+      <li><a href="https://mahatenders.gov.in" target="_blank" rel="noopener noreferrer" data-t="fD4">महाटेंडर्स — mahatenders.gov.in</a></li>
+    </ul>
+    <p class="fnote" data-t="fDNote">बाह्य दुवे नवीन टॅबमध्ये उघडतात.</p></div>
+  </div>
+  <div class="fmeta">
+    <div>
+      <div class="k" data-t="fOwnK">आशय व देखभाल</div>
+      <div class="v" data-t="fOwnV">या संकेतस्थळावरील आशय जळगाव शहर महानगरपालिकेच्या मालकीचा असून त्याची देखभाल महानगरपालिकेमार्फत केली जाते.</div>
+    </div>
+    <div>
+      <div class="k" data-t="fWimK">संकेतस्थळ माहिती व्यवस्थापक</div>
+      <div class="v"><span class="fill" data-t="fWimV">नाव व पदनाम — महानगरपालिकेमार्फत भरावयाचे</span></div>
+    </div>
+    <div>
+      <div class="k" data-t="fUpdK">अखेरचे अद्ययावत</div>
+      <div class="v"><time id="fUpd" datetime="2026-10-14">१४ ऑक्टोबर २०२६</time></div>
+    </div>
   </div>
   <p class="fcred"><span data-t="fCredH">छायाचित्र श्रेय</span> — विकिमीडिया कॉमन्स · Wikimedia Commons:
     Hemantghotkar1 (CC BY-SA 4.0) · HongYu HenzaiSuru (CC0) · Amol Pandharkar (CC0) · HongYu HenzaiSuru (CC BY-SA 4.0) · Anup Sadi (CC BY-SA 4.0) · Hemant Ghotkar (CC BY-SA 4.0). <span data-t="fCredN">नमुन्यापुरती छायाचित्रे; अंतिम संकेतस्थळावर महानगरपालिकेची स्वतःची छायाचित्रे वापरली जातील.</span></p>
-  <p class="fbot"><span data-t="fBot">प्रत्येक पृष्ठावर अखेरचा अद्ययावत दिनांक व जबाबदार विभाग दर्शविला जातो.</span>
+  <p class="fbot"><span data-t="fBot">अंतिम संकेतस्थळावर प्रत्येक पृष्ठावर स्वतंत्र अद्ययावत दिनांक व जबाबदार विभाग दर्शविला जाईल.</span>
     <span class="badge">GIGW 3.0</span><span class="badge">WCAG 2.1 AA</span><span class="badge" data-t="fBadge">मराठी प्रथम</span><span class="badge" data-t="fProto">संकल्पचित्र नमुना · Prototype</span></p>
 </div></footer>
 
@@ -751,11 +784,19 @@ const T={
  fD2:["महाराष्ट्र शासन","Government of Maharashtra"],
  fD3:["आपले सरकार सेवा हक्क पोर्टल","Aaple Sarkar Right to Service portal"],
  fD4:["महाटेंडर्स — mahatenders.gov.in","MahaTenders — mahatenders.gov.in"],
+ fDNote:["बाह्य दुवे नवीन टॅबमध्ये उघडतात.","External links open in a new tab."],
+ fBNote:["ही धोरणे महानगरपालिकेच्या मान्यतेनंतर प्रसिद्ध केली जातील.",
+         "These policies will be published once approved by the Corporation."],
+ fOwnK:["आशय व देखभाल","Content and upkeep"],
+ fOwnV:["या संकेतस्थळावरील आशय जळगाव शहर महानगरपालिकेच्या मालकीचा असून त्याची देखभाल महानगरपालिकेमार्फत केली जाते.",
+        "Content on this website is owned by the Jalgaon City Municipal Corporation and is maintained by the Corporation."],
+ fWimK:["संकेतस्थळ माहिती व्यवस्थापक","Web Information Manager"],
+ fWimV:["नाव व पदनाम — महानगरपालिकेमार्फत भरावयाचे","Name and designation — to be filled by the Corporation"],
+ fUpdK:["अखेरचे अद्ययावत","Last updated"],
  fCredH:["छायाचित्र श्रेय","Photograph credits"],
  fCredN:["नमुन्यापुरती छायाचित्रे; अंतिम संकेतस्थळावर महानगरपालिकेची स्वतःची छायाचित्रे वापरली जातील.",
          "Photographs used for the prototype only; the Corporation's own photographs will be used on the final site."],
- fBot:["प्रत्येक पृष्ठावर अखेरचा अद्ययावत दिनांक व जबाबदार विभाग दर्शविला जातो.",
-       "Every page shows the date it was last updated and the department responsible."],
+ fBot:["अंतिम संकेतस्थळावर प्रत्येक पृष्ठावर स्वतंत्र अद्ययावत दिनांक व जबाबदार विभाग दर्शविला जाईल.","On the final site each page will carry its own last-updated date and the department responsible."],
  fBadge:["मराठी प्रथम","Marathi first"],
  fProto:["संकल्पचित्र नमुना · प्रत्यक्ष संकेतस्थळ नाही","Design prototype · not the live website"],
 };
@@ -961,6 +1002,7 @@ const BEARERS=[
  {i:"आ",n:["श्री. आदित्य जिवने (भा.प्र.से.)","Shri Aditya Jiwane, I.A.S."],d:["मा. महानगरपालिका आयुक्त","Municipal Commissioner"],c:1, p:1},
 ];
 
+const LAST_UPDATED = "2026-10-14";   /* set at build; per page from the CMS in production */
 let L=0, current=null;
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -980,6 +1022,13 @@ function paint(){
   $("#tiles").innerHTML=SERVICES.map(s=>`<a class="tile" href="#s-${s.id}" data-svc="${s.id}">${ic(s.icon)}
     <span class="nm">${esc(s.n[L])}</span><span class="rt">${L?"RTS ":"लोकसेवा हक्क "}${esc(s.rts[L])}</span></a>`).join("");
   ticker();
+  { const d = new Date(LAST_UPDATED + "T00:00:00");
+    const MR = ["जानेवारी","फेब्रुवारी","मार्च","एप्रिल","मे","जून","जुलै","ऑगस्ट","सप्टेंबर","ऑक्टोबर","नोव्हेंबर","डिसेंबर"];
+    const EN = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+    const el = $("#fUpd");
+    if(el){ el.setAttribute("datetime", LAST_UPDATED);
+      el.textContent = L ? `${d.getDate()} ${EN[d.getMonth()]} ${d.getFullYear()}`
+                         : `${dev(d.getDate())} ${MR[d.getMonth()]} ${dev(d.getFullYear())}`; } }
   $("#lbAll").textContent=L?`All updates (${NOTICES.length})`:`सर्व सूचना (${dev(NOTICES.length)})`;
   $("#bearerList").innerHTML=BEARERS.map((b,i)=>`<div class="bearer${b.c?" cmr":""}${b.p?" haspic":""}">
     <div class="portrait"><span class="mono" translate="no">${esc(b.i)}</span>${b.p?
