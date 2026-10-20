@@ -45,7 +45,6 @@
   --good:#00402a; --good-soft:#fff; --alert:#8a0000; --alert-soft:#fff; --shadow:none;
 }
 :root[data-hc="on"] .card,:root[data-hc="on"] .tile,:root[data-hc="on"] .ql,:root[data-hc="on"] .scheme{border-width:2px!important}
-:root[data-hc="on"] .heroart{display:none}
 
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--ui);
@@ -123,25 +122,78 @@ button{font-family:inherit;font-size:inherit;cursor:pointer}
 .lb-all{flex:none;font-weight:700;font-size:.86em;text-decoration:none;color:var(--accent);white-space:nowrap}
 @media (max-width:560px){.lb-all{display:none}}
 
-/* photographs — swap the files in /images, keep the dimensions */
-.herogrid{display:grid;grid-template-columns:1.15fr .85fr;gap:28px;align-items:center}
-@media (max-width:900px){.herogrid{grid-template-columns:1fr;gap:18px}}
-.herophoto{margin:0;border-radius:var(--r);overflow:hidden;border:1px solid var(--line);
-  box-shadow:var(--shadow);background:var(--surface2)}
-.hslides{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
-.hslides::-webkit-scrollbar{display:none}
-.hslide{margin:0;flex:0 0 100%;scroll-snap-align:start}
-.hslide img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;background:var(--surface2)}
-.hslide figcaption{font-size:.78em;color:var(--muted);padding:7px 11px;background:var(--surface);
-  min-height:2.6em;display:flex;align-items:center}
-.herophoto .swipenav{margin:0;padding:0 11px 10px;background:var(--surface);border-top:1px solid var(--line)}
-.herophoto .swipenav .sbtn{width:30px;height:30px}
-.herophoto .swipenav .sbtn svg{width:15px;height:15px}
-/* most citizens arrive on a phone: the photographs belong there too */
-@media (max-width:900px){.herophoto{margin-top:4px}
-  .hslide img{aspect-ratio:3/2}
-  .herophoto .swipenav{padding:0 10px 9px}}
+/* ── the hero ────────────────────────────────────────────────────────────────
+   A photograph across the full width, with the search over it. The slider is
+   the same manual one as before — nothing rotates on its own. */
+.hero{position:relative;overflow:hidden;background:#0b231a;isolation:isolate;
+  min-height:clamp(440px,60vh,580px);display:flex;align-items:center}
+.hero .hslides{position:absolute;inset:0;z-index:0;display:flex;
+  overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.hero .hslides::-webkit-scrollbar{display:none}
+.hero .hslide{flex:0 0 100%;scroll-snap-align:start}
+.hero .hslide img{width:100%;height:100%;object-fit:cover;display:block}
+/* weighted to the left so the words sit on the darkest part and the photograph
+   still shows through on the right */
+.heroveil{position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:linear-gradient(104deg,rgba(11,35,26,.95) 0%,rgba(11,35,26,.9) 36%,
+    rgba(11,35,26,.62) 66%,rgba(11,35,26,.38) 100%)}
+.heroinner{position:relative;z-index:2;padding-block:64px 74px;width:100%}
+.heroinner>*{max-width:620px}
+.hero .eyebrow{color:#edd49a}
+.hero h1{color:#fff}
+.hero .sub{color:rgba(255,255,255,.9)}
+.hero .hint{color:rgba(255,255,255,.8)}
+.hero .hint code{background:rgba(255,255,255,.16);color:#fff;border-color:transparent}
+.hero .searchbox{box-shadow:0 12px 34px rgba(0,0,0,.3)}
+.hero #results{max-width:620px}
 
+#heroNav{position:absolute;z-index:3;inset-inline-end:26px;inset-block-end:22px;margin:0}
+#heroNav .sbtn{width:34px;height:34px;background:rgba(255,255,255,.15);color:#fff;
+  border-color:rgba(255,255,255,.4);backdrop-filter:blur(6px)}
+#heroNav .sbtn:hover:not(:disabled){background:rgba(255,255,255,.3);border-color:#fff}
+#heroNav .sbtn:disabled{opacity:.4}
+#heroNav .sdots button{background:rgba(255,255,255,.42)}
+#heroNav .sdots button[aria-current="true"]{background:#fff}
+
+@media (max-width:820px){
+  /* on a phone the text sits over the middle of the picture, so the veil
+     has to cover the whole frame rather than one side of it */
+  .heroveil{background:linear-gradient(180deg,rgba(11,35,26,.9),rgba(11,35,26,.86))}
+  .hero{min-height:0}
+  .heroinner{padding-block:40px 58px}
+  #heroNav{inset-inline-end:16px;inset-block-end:14px}
+  #heroNav .sbtn{width:30px;height:30px}
+}
+
+/* the Commissioner's message */
+.msgblock{display:grid;grid-template-columns:196px 1fr;gap:30px;align-items:start}
+@media (max-width:720px){.msgblock{grid-template-columns:1fr;gap:16px}
+  .msgphoto{max-width:168px}}
+.msgphoto{margin:0;border-radius:var(--r);overflow:hidden;border:1px solid var(--line);
+  background:var(--surface);box-shadow:var(--shadow)}
+.msgphoto img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:50% 16%}
+.msgphoto figcaption{padding:10px 12px 11px;font-size:.84em;line-height:1.38}
+.msgphoto .n{display:block;font-weight:700}
+.msgphoto .r{display:block;font-weight:400;color:var(--muted);font-size:.92em;margin-top:2px}
+.msgtext p{margin:0 0 12px;max-width:66ch;line-height:1.75}
+.msgsig{margin-top:15px;font-family:var(--disp);font-weight:700;color:var(--primary);font-size:1.02em}
+.msgdraft{display:inline-block;margin-top:12px;font-size:.77em;color:var(--accent);
+  border:1px dashed color-mix(in srgb,var(--accent) 55%,transparent);border-radius:6px;padding:3px 10px}
+
+/* missions and schemes — the strip a government site is expected to carry */
+.missiongrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(176px,1fr));gap:12px}
+.mission{display:flex;gap:12px;align-items:flex-start;background:var(--surface);
+  border:1px solid var(--line);border-radius:var(--r);padding:13px 14px;
+  transition:transform .2s cubic-bezier(.22,.61,.36,1),box-shadow .2s,border-color .2s}
+.mission:hover{transform:translateY(-2px);box-shadow:var(--shadow);border-color:var(--primary)}
+/* a square the Corporation drops its official artwork into */
+.mission .slot{flex:none;width:42px;height:42px;border-radius:9px;display:grid;place-items:center;
+  background:var(--primary-soft);border:1px dashed color-mix(in srgb,var(--primary) 32%,transparent)}
+.mission .slot .ic{width:21px;height:21px;color:var(--primary)}
+.mission .n{font-weight:700;font-size:.92em;line-height:1.32}
+.mission .d{font-size:.8em;color:var(--muted);margin-top:3px;line-height:1.42}
+
+/* important government links */
 .govgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(224px,1fr));gap:11px}
 .govlink{display:flex;gap:11px;align-items:flex-start;background:var(--surface);
   border:1px solid var(--line);border-radius:var(--r);padding:13px 14px;text-decoration:none;color:inherit;
@@ -152,6 +204,7 @@ button{font-family:inherit;font-size:inherit;cursor:pointer}
 .govlink .u{font-size:.76em;color:var(--muted);margin-top:2px;word-break:break-all}
 .govlink .ext{margin-inline-start:auto;flex:none;color:var(--muted);font-size:.8em}
 
+/* photographs in the city band — swap the files in /images, keep the dimensions */
 .gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
 .shot{margin:0;border-radius:var(--r);overflow:hidden;border:1px solid var(--line);
   background:var(--surface);box-shadow:var(--shadow)}
@@ -197,12 +250,9 @@ section{padding-block:30px}
 .hero{position:relative;overflow:hidden;
   background:radial-gradient(120% 90% at 92% 0%,color-mix(in srgb,var(--accent2) 16%,transparent) 0%,transparent 58%),
              linear-gradient(168deg,var(--primary-soft) 0%,transparent 66%)}
-.heroart{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.heroart .leaves{display:block}
-@media (max-width:780px){.heroart g.leaves[opacity]{display:none}}
 .hero .wrap{position:relative;padding-block:30px 78px}
-.hero h1{font-size:clamp(1.65em,4.6vw,2.5em);color:var(--primary);margin:6px 0 7px}
-.hero .sub{color:var(--muted);margin:0 0 18px;max-width:56ch}
+.hero h1{font-size:clamp(1.72em,4.8vw,2.7em);margin:6px 0 9px;text-shadow:0 1px 18px rgba(0,0,0,.35)}
+.hero .sub{margin:0 0 20px;max-width:52ch;font-size:1.04em}
 .searchbox{display:flex;max-width:660px;border-radius:12px;overflow:hidden;border:2px solid var(--primary);box-shadow:var(--shadow)}
 .searchbox input{flex:1;min-width:0;border:0;padding:14px 16px;font-family:inherit;font-size:1.02em;background:var(--surface);color:var(--ink)}
 .searchbox button{border:0;background:var(--primary);color:var(--primary-ink);padding:0 22px;font-weight:700;display:flex;align-items:center;gap:7px}
@@ -218,7 +268,9 @@ section{padding-block:30px}
 #results .none{background:var(--surface);padding:13px 14px;color:var(--muted)}
 
 /* tiles */
-.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(172px,1fr));gap:11px}
+/* eight services want four across and two deep, not six and a gap of four */
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(172px,1fr));gap:13px}
+@media (min-width:900px){.tiles{grid-template-columns:repeat(4,1fr)}}
 .tile{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:15px;
   text-decoration:none;color:var(--ink);display:flex;flex-direction:column;gap:7px;min-height:112px;box-shadow:var(--shadow)}
 .tile:hover{border-color:var(--primary);transform:translateY(-1px)}
@@ -329,6 +381,20 @@ footer a{color:var(--primary-ink);text-decoration:underline;text-underline-offse
 footer a:hover{text-decoration-color:currentColor}
 .fnote{font-size:.8em;opacity:.7;margin:9px 0 0;line-height:1.5}
 
+/* social media — a scorecard criterion the Corporation already holds today,
+   so the redesign must not drop it */
+.fsocial{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-top:22px;padding-top:16px;
+  border-top:1px solid rgba(255,255,255,.22)}
+.fsocial .k{font-size:.82em;font-weight:700;letter-spacing:.1em;text-transform:uppercase;opacity:.72}
+.slinks{display:flex;gap:9px;flex-wrap:wrap}
+.slink{display:inline-flex;gap:7px;align-items:center;border:1px solid rgba(255,255,255,.34);
+  border-radius:99px;padding:5px 15px;font-size:.86em;font-weight:700;text-decoration:none;
+  color:var(--primary-ink);transition:background .18s,border-color .18s}
+.slink:hover{background:rgba(255,255,255,.15);border-color:#fff;text-decoration:none}
+.slink .ic{width:14px;height:14px;flex:none}
+.sempty{font-size:.83em;opacity:.82;border:1px dashed rgba(255,255,255,.5);
+  border-radius:6px;padding:4px 12px}
+
 /* ownership, Web Information Manager and last-updated date — all three are
    GIGW requirements that belong in the footer of every page */
 .fmeta{display:grid;grid-template-columns:1.9fr 1.1fr .9fr;gap:24px;margin-top:24px;padding-top:17px;
@@ -344,9 +410,14 @@ footer a:hover{text-decoration-color:currentColor}
 footer h3{font-size:.8em;font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-family:var(--ui);opacity:.86;margin-bottom:10px}
 footer ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:7px;font-size:.89em}
 .fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(192px,1fr));gap:24px}
+/* the licences the photographs carry have to stay somewhere, but they do not
+   have to be the loudest thing in the footer. Folded away, still reachable. */
 .fcred{margin-top:20px;padding-top:13px;border-top:1px solid rgba(255,255,255,.22);
-  font-size:.74em;opacity:.82;line-height:1.55}
-.fcred span[data-t="fCredH"]{font-weight:700}
+  font-size:.74em;opacity:.8;line-height:1.55}
+.fcred summary{font-weight:700;cursor:pointer;width:max-content;
+  border-radius:5px;padding:2px 4px;margin-inline-start:-4px}
+.fcred summary:focus-visible{outline:2px solid var(--accent2);outline-offset:2px}
+.fcred p{margin:7px 0 0;max-width:92ch}
 .fbot{margin-top:14px;padding-top:15px;border-top:1px solid rgba(255,255,255,.22);font-size:.81em;opacity:.9;
   display:flex;gap:14px;flex-wrap:wrap;align-items:baseline}
 .badge{border:1px solid rgba(255,255,255,.4);border-radius:6px;padding:2px 9px;font-size:.92em;font-weight:700}
@@ -356,6 +427,36 @@ footer ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;
    already seen. Every control is a real button, reachable by keyboard. The
    whole layer is switched off when the operating system asks for less motion,
    which GIGW inherits from WCAG 2.1 SC 2.2.2 and SC 2.3.3.                   */
+
+/* ── editing demonstration ───────────────────────────────────────────────────
+   Deliberately loud. Nobody should be able to mistake this for the live site
+   or for the content management system itself. */
+.demobar{background:#2b2418;color:#f6ecd6;border-bottom:2px solid var(--accent2)}
+.demobar .wrap{display:flex;gap:12px;align-items:center;padding-block:9px;font-size:.86em;flex-wrap:wrap}
+.dtag{flex:none;font-size:.78em;font-weight:700;letter-spacing:.12em;text-transform:uppercase;
+  background:var(--accent2);color:#2b2418;border-radius:5px;padding:2px 9px}
+.dmsg{flex:1;min-width:220px;line-height:1.5;opacity:.94}
+.dbtn{flex:none;border:1px solid var(--accent2);background:var(--accent2);color:#2b2418;
+  border-radius:7px;padding:4px 13px;font-weight:700;font-size:.95em;cursor:pointer;font-family:inherit}
+.dbtn.ghost{background:transparent;color:#f6ecd6}
+.dbtn:hover{filter:brightness(1.08)}
+.dresult{padding-top:0;padding-bottom:11px;display:block;font-size:.88em;line-height:1.6}
+.dresult ul{margin:4px 0 0;padding-left:20px}
+.dresult .ok{color:#9fd8b4;font-weight:700}
+.dresult .no{color:#f0b4ab;font-weight:700}
+
+/* what can be edited, shown only while the demonstration is running */
+:root[data-demo="on"] [data-t]:not(.ubtn):not(.dmsg):not(.dtag){
+  outline:1px dashed color-mix(in srgb,var(--accent) 55%,transparent);outline-offset:2px;border-radius:3px}
+:root[data-demo="on"] [data-t]:focus{outline:2px solid var(--accent);background:var(--accent-soft)}
+/* the demonstration's own controls are not part of the page being edited */
+:root[data-demo="on"] .demobar [data-t]{outline:none!important;background:none}
+.dimg{position:absolute;inset-inline-end:8px;inset-block-end:8px;z-index:3;
+  border:1px solid var(--accent);background:var(--surface);color:var(--accent);
+  border-radius:7px;padding:3px 11px;font-weight:700;font-size:.8em;cursor:pointer;font-family:inherit;
+  box-shadow:var(--shadow)}
+.dimg:hover{background:var(--accent-soft)}
+.dwrap{position:relative}
 
 .vh{position:absolute!important;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;
   clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}
@@ -392,6 +493,14 @@ footer ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;
 .sdots button:hover{background:var(--primary2)}
 
 /* cards acknowledge the pointer; they do not move on their own */
+/* each service gets its own ink, so eighteen tiles stop looking like one */
+.tile .ic{padding:7px;border-radius:9px;width:34px;height:34px;box-sizing:content-box}
+.tile:nth-child(6n+1) .ic{background:#e5efea;color:#1b5440}
+.tile:nth-child(6n+2) .ic{background:#e7eef7;color:#24527f}
+.tile:nth-child(6n+3) .ic{background:#faf2dd;color:#8a6410}
+.tile:nth-child(6n+4) .ic{background:#f3ecf6;color:#6b4a8a}
+.tile:nth-child(6n+5) .ic{background:#fbe9e6;color:#9a2b20}
+.tile:nth-child(6n+6) .ic{background:#e9f1e2;color:#44661f}
 .tile,.scheme,.help,.ql,.shot{transition:transform .2s cubic-bezier(.22,.61,.36,1),
   box-shadow .2s ease,border-color .2s ease}
 .tile:hover,.scheme:hover,.help:hover,.ql:hover{transform:translateY(-2px)}
@@ -436,6 +545,7 @@ html{scroll-padding-top:88px}
     <button class="ubtn" data-step="1" aria-pressed="true">A</button>
     <button class="ubtn" data-step="1.22" aria-pressed="false">A+</button>
   </span>
+  <button class="ubtn" id="demo" type="button" aria-pressed="false" data-t="uDemo">संपादन प्रात्यक्षिक</button>
   <button class="ubtn" id="hc" aria-pressed="false" data-t="contrast">उच्च विरोधाभास</button>
 </div></div>
 
@@ -456,6 +566,15 @@ html{scroll-padding-top:88px}
 
 <nav class="main" aria-label="Primary"><div class="wrap"><ul id="nav"></ul></div></nav>
 
+<div class="demobar" id="demoBar" hidden>
+  <div class="wrap">
+    <span class="dtag" data-t="dTag">प्रात्यक्षिक</span>
+    <span class="dmsg" data-t="dMsg">मजकुरावर क्लिक करून बदला. छायाचित्रावरील बटणाने छायाचित्र बदला. हे फक्त प्रात्यक्षिक आहे — बदल कोठेही जतन होत नाहीत.</span>
+    <button class="dbtn" id="dPublish" type="button" data-t="dPub">प्रसिद्ध करा</button>
+    <button class="dbtn ghost" id="dReset" type="button" data-t="dReset">पूर्ववत</button>
+  </div>
+  <div class="wrap dresult" id="dResult" hidden></div>
+</div>
 <div class="livebar"><div class="wrap">
   <span class="lb-tag"><span class="dot" aria-hidden="true"></span><span data-t="lbLive">थेट</span></span>
   <div class="lb-marquee" id="lbMarquee"><div class="lb-track" id="lbTrack" aria-hidden="true"></div></div>
@@ -466,90 +585,14 @@ html{scroll-padding-top:88px}
 <main id="main">
 <div class="home" id="home">
 
-  <section class="hero">
-    <svg class="heroart" viewBox="0 0 1200 420" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
-      <defs>
-        <linearGradient id="lg" x1="0" y1="0" x2="1" y2=".6">
-          <stop offset="0" stop-color="var(--accent2)" stop-opacity=".34"/>
-          <stop offset="1" stop-color="var(--primary)" stop-opacity=".13"/></linearGradient>
-        <linearGradient id="sg" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stop-color="var(--accent2)" stop-opacity=".30"/>
-          <stop offset="1" stop-color="var(--accent2)" stop-opacity=".05"/></linearGradient>
-        <linearGradient id="fg" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stop-color="var(--primary)" stop-opacity=".20"/>
-          <stop offset="1" stop-color="var(--primary)" stop-opacity=".07"/></linearGradient>
-        <!-- one banana leaf, pointing right from its base -->
-        <g id="lf">
-          <path d="M0 0C80-55 200-60 300 0 200 60 80 55 0 0Z" fill="url(#lg)"/>
-          <path d="M0 0H300" stroke="var(--primary)" stroke-opacity=".20" stroke-width="2.5"/>
-          <g stroke="var(--primary)" stroke-opacity=".11" stroke-width="1.6" fill="none">
-            <path d="M35 0 60-28M70 0 98-36M110 0 140-40M150 0 180-38M190 0 218-32M230 0 254-24M265 0 284-14"/>
-            <path d="M35 0 60 28M70 0 98 36M110 0 140 40M150 0 180 38M190 0 218 32M230 0 254 24M265 0 284 14"/>
-          </g>
-        </g>
-        <!-- a leaf sized for the foreground plants -->
-        <path id="pl" d="M0 0C28-17 68-13 100 14 66 28 26 16 0 0Z"/>
-        <!-- banana plant: pseudo-stem with leaves arching from the crown -->
-        <g id="plant" fill="var(--primary)" fill-opacity=".12">
-          <path d="M-4 0C-3-30-2-52-1-72h2C0-52 1-30 2 0Z" fill-opacity=".26"/>
-          <g transform="translate(0,-70)">
-            <use href="#pl" transform="rotate(-46) scale(.8)"/>
-            <use href="#pl" transform="rotate(-12) scale(1)"/>
-            <use href="#pl" transform="rotate(22) scale(.94)"/>
-            <use href="#pl" transform="rotate(56) scale(.84)"/>
-            <use href="#pl" transform="scale(-1,1) rotate(-38) scale(.78)"/>
-            <use href="#pl" transform="scale(-1,1) rotate(-4) scale(.97)"/>
-            <use href="#pl" transform="scale(-1,1) rotate(30) scale(.9)"/>
-            <use href="#pl" transform="scale(-1,1) rotate(62) scale(.8)"/>
-          </g>
-        </g>
-      </defs>
-
-      <!-- far skyline -->
-      <g fill="url(#sg)">
-        <path d="M0 420v-64h58v-26h44v26h40v-44h52v44h44v-20h60v20h44v-52h56v52h48v-26h50v26h44v-40h54v40h48v-16h60v16h44v-48h54v48h46v-24h52v24h48v-42h56v42h44v-12h50v66z"/>
-        <circle cx="742" cy="330" r="22"/><rect x="734" y="300" width="4" height="18"/>
-      </g>
-
-      <!-- near skyline: municipal dome, clock tower, shikhara, water tank, blocks -->
-      <g fill="url(#fg)">
-        <path d="M300 420v-74h108v74z"/>
-        <path d="M330 346a24 24 0 0 1 48 0z"/><rect x="352" y="312" width="4" height="22"/>
-        <rect x="472" y="292" width="30" height="128"/><path d="M468 292l19-26 19 26z"/>
-        <circle cx="487" cy="320" r="9" fill="var(--bg)" fill-opacity=".5"/>
-        <path d="M604 420l26-118 26 118z"/><rect x="627" y="286" width="6" height="18"/>
-        <path d="M812 420v-58h-6v-46h64v46h-6v58z"/><path d="M806 316h64l-10-16h-44z"/>
-        <rect x="900" y="330" width="86" height="90"/>
-        <g fill="var(--bg)" fill-opacity=".38">
-          <rect x="912" y="346" width="12" height="14"/><rect x="936" y="346" width="12" height="14"/>
-          <rect x="960" y="346" width="12" height="14"/><rect x="912" y="376" width="12" height="14"/>
-          <rect x="936" y="376" width="12" height="14"/><rect x="960" y="376" width="12" height="14"/>
-        </g>
-        <rect x="1040" y="356" width="72" height="64"/>
-        <rect x="140" y="368" width="92" height="52"/>
-        <path d="M0 420v-40h96v40z"/>
-      </g>
-
-      <!-- banana plants in the foreground, spread so cropping never removes them all -->
-      <g class="leaves">
-        <use href="#plant" transform="translate(118 420) scale(1.28)"/>
-        <use href="#plant" transform="translate(196 420) scale(.92)"/>
-        <use href="#plant" transform="translate(686 420) scale(1.06)"/>
-        <use href="#plant" transform="translate(1062 420) scale(1.34)"/>
-        <use href="#plant" transform="translate(1136 420) scale(1)"/>
-      </g>
-
-      <!-- large leaves across the upper right -->
-      <g class="leaves" opacity=".62">
-        <use href="#lf" transform="translate(1000 62) rotate(-30) scale(1.1)"/>
-        <use href="#lf" transform="translate(958 168) rotate(10) scale(1.38)"/>
-      </g>
-
-      <path d="M0 420v-16h1200v16z" fill="var(--accent2)" opacity=".16"/>
-    </svg>
-    <div class="wrap">
-     <div class="herogrid">
-      <div>
+  <section class="hero" id="hero">
+    <div class="hslides" id="heroSlides" aria-hidden="true">
+      <div class="hslide"><img src="images/hero-1.webp" width="1280" height="566" alt="" fetchpriority="high"></div>
+      <div class="hslide"><img src="images/hero-2.webp" width="1280" height="566" alt="" loading="lazy"></div>
+      <div class="hslide"><img src="images/hero-3.webp" width="1280" height="566" alt="" loading="lazy"></div>
+    </div>
+    <div class="heroveil" aria-hidden="true"></div>
+    <div class="wrap heroinner">
       <div class="eyebrow" data-t="heroEye">नागरिक सेवा</div>
       <h1 data-t="heroH">तुम्हाला कोणती सेवा हवी आहे?</h1>
       <p class="sub" data-t="heroP">सेवा, सूचना, निविदा व कागदपत्रांमधून शोधा. मराठी, इंग्रजी अथवा रोमन लिपीत टाइप करा.</p>
@@ -559,53 +602,15 @@ html{scroll-padding-top:88px}
       </form>
       <p class="hint"><span data-t="tryA">हे करून पहा :</span> <code>gharpatti</code> · <code>property tax</code> · <code>मालमत्ता</code> — <span data-t="tryB">तिन्ही एकाच सेवेकडे नेतात.</span></p>
       <div id="results" role="region" aria-live="polite"></div>
-      </div>
-      <div class="herophoto" id="heroSlider" role="group" aria-roledescription="slider"
-           aria-label="छायाचित्रे · Photographs">
-        <div class="hslides" id="heroSlides">
-          <figure class="hslide"><img src="images/slide-1.webp" width="800" height="500"
-            alt="" fetchpriority="high"><figcaption data-t="sl1">महानगरपालिका प्रशासकीय इमारत, जळगाव</figcaption></figure>
-          <figure class="hslide"><img src="images/slide-2.webp" width="800" height="500"
-            loading="lazy" alt=""><figcaption data-t="sl2">जळगाव शहर — रात्रीचे दृश्य</figcaption></figure>
-          <figure class="hslide"><img src="images/slide-3.webp" width="800" height="500"
-            loading="lazy" alt=""><figcaption data-t="sl3">जिल्हाधिकारी कार्यालय, जळगाव</figcaption></figure>
-        </div>
-      </div>
-     </div>
     </div>
   </section>
 
-  <section class="band2" id="bearers"><div class="wrap">
-    <div class="sec-head"><h2 data-t="s8">पदाधिकारी व आयुक्त</h2></div>
-    <div class="bearers" id="bearerList"></div>
-  </div></section>
-
-  <section class="band" id="govlinks"><div class="wrap">
-    <div class="sec-head"><h2 data-t="s10">महत्त्वाचे शासकीय दुवे</h2></div>
-    <div class="govgrid" id="govLinks"></div>
-    <p class="updated" data-t="upd5">हे दुवे बाह्य शासकीय संकेतस्थळांकडे नेतात. त्या संकेतस्थळांवरील आशयाची जबाबदारी संबंधित विभागाची आहे.</p>
-  </div></section>
-
-  <section id="gallery"><div class="wrap">
-    <div class="sec-head"><h2 data-t="s9">शहराची झलक</h2></div>
-    <div class="gallery">
-      <figure class="shot"><img src="images/photo-1.webp" width="640" height="480" loading="lazy"
-        alt="" ><figcaption><span data-t="g1">केळी उत्पादन</span><span data-t="g1s">अडगाव, जळगाव जिल्हा</span></figcaption></figure>
-      <figure class="shot"><img src="images/photo-2.webp" width="640" height="480" loading="lazy"
-        alt="" ><figcaption><span data-t="g2">शासकीय आयुर्वेद महाविद्यालय</span><span data-t="g2s">व रुग्णालय, जळगाव</span></figcaption></figure>
-      <figure class="shot"><img src="images/photo-3.webp" width="640" height="480" loading="lazy"
-        alt="" ><figcaption><span data-t="g3">जळगाव जंक्शन रेल्वे स्थानक</span><span data-t="g3s">मध्य रेल्वे</span></figcaption></figure>
-      <figure class="shot"><img src="images/photo-4.webp" width="640" height="480" loading="lazy"
-        alt="" ><figcaption><span data-t="g4">जळगाव विमानतळ</span><span data-t="g4s">हवाई वाहतूक</span></figcaption></figure>
-    </div>
-  </div></section>
-
-  <section class="band"><div class="wrap">
+  <section><div class="wrap">
     <div class="sec-head"><h2 data-t="s0">ऑनलाइन सेवा</h2><a class="more" href="#main" data-t="all0">सर्व सेवा →</a></div>
     <div class="tiles" id="tiles"></div>
   </div></section>
 
-  <section id="notices"><div class="wrap">
+  <section class="band" id="notices"><div class="wrap">
     <div class="live-head"><span class="dot" aria-hidden="true"></span>
       <h2 style="font-size:1.42em;color:var(--primary)" data-t="s1">थेट सूचना</h2></div>
     <div class="livegrid">
@@ -621,25 +626,47 @@ html{scroll-padding-top:88px}
     </div>
   </div></section>
 
-  <section class="band2"><div class="wrap">
+  <section><div class="wrap">
     <div class="sec-head"><h2 data-t="s5">योजना व प्रकल्प</h2></div>
     <div class="swipe" id="schemes"></div>
     <p class="swipehint" data-t="swipeH">← बाजूला सरकवा. काहीही आपोआप फिरत नाही; सर्व माहिती एकाच वेळी उपलब्ध.</p>
   </div></section>
 
-  <section id="tenders"><div class="wrap">
+  <section class="band" id="tenders"><div class="wrap">
     <div class="sec-head"><h2 data-t="s2">निविदा व दरपत्रके</h2><a class="more" href="#tenders" data-t="all2">सर्व निविदा →</a></div>
     <ul class="rows" id="tenderList"></ul>
     <p class="updated" data-t="upd2">निविदा सादरीकरण महाराष्ट्र शासनाच्या ई-निविदा पोर्टलवर (mahatenders.gov.in) होते. अखेरचे अद्ययावत : भांडार विभाग</p>
   </div></section>
 
-  <section class="band"><div class="wrap">
-    <div class="sec-head"><h2 data-t="s6">एका दृष्टिक्षेपात जळगाव</h2></div>
-    <div class="stats" id="stats"></div>
-    <p class="updated" data-t="upd3">स्रोत : जनगणना २०११ व महानगरपालिका अभिलेख.</p>
+  <section id="bearers"><div class="wrap">
+    <div class="sec-head"><h2 data-t="s8">पदाधिकारी व आयुक्त</h2></div>
+    <div class="bearers" id="bearerList"></div>
   </div></section>
 
-  <section id="transparency"><div class="wrap">
+  <section class="band" id="message"><div class="wrap">
+    <div class="sec-head"><h2 data-t="s11">आयुक्तांचा संदेश</h2></div>
+    <div class="msgblock">
+      <figure class="msgphoto">
+        <img src="images/bearer-6.jpg" width="320" height="400" loading="lazy" alt="">
+        <figcaption><span class="n" data-t="msgName">श्री. आदित्य जिवने (भा.प्र.से.)</span>
+          <span class="r" data-t="msgRole">मा. महानगरपालिका आयुक्त</span></figcaption>
+      </figure>
+      <div class="msgtext">
+        <p data-t="msgP1">जळगाव शहर महानगरपालिकेच्या संकेतस्थळावर आपले स्वागत आहे. नागरिकांना लागणारी माहिती व सेवा एकाच ठिकाणी, मराठीत आणि सहज उपलब्ध व्हाव्यात हा या संकेतस्थळाचा मुख्य उद्देश आहे.</p>
+        <p data-t="msgP2">कोणतीही सेवा, सूचना अथवा निविदा शोधण्यासाठी वरील शोध पेटीचा उपयोग करावा. संकेतस्थळाबाबत आपल्या सूचना व अभिप्राय आमच्यासाठी महत्त्वाचे आहेत.</p>
+        <div class="msgsig" data-t="msgSig">— श्री. आदित्य जिवने (भा.प्र.से.), मा. आयुक्त</div>
+        <span class="msgdraft" data-t="msgDraft">मसुदा — मा. आयुक्तांच्या मान्यतेसाठी</span>
+      </div>
+    </div>
+  </div></section>
+
+  <section id="missions"><div class="wrap">
+    <div class="sec-head"><h2 data-t="s12">अभियाने व योजना</h2></div>
+    <div class="missiongrid" id="missionGrid"></div>
+    <p class="updated" data-t="upd6">या अभियानांची अधिकृत बोधचिन्हे महानगरपालिकेमार्फत पुरविली जातील.</p>
+  </div></section>
+
+  <section class="band" id="transparency"><div class="wrap">
     <div class="sec-head"><h2 data-t="s3">पारदर्शकता</h2></div>
     <div class="grid2">
       <div class="card">
@@ -654,9 +681,35 @@ html{scroll-padding-top:88px}
     </div>
   </div></section>
 
-  <section class="band2"><div class="wrap">
+  <section id="depts"><div class="wrap">
     <div class="sec-head"><h2 data-t="s4">विभाग</h2></div>
     <div class="dgroups" id="deptGroups"></div>
+  </div></section>
+
+  <section class="band"><div class="wrap">
+    <div class="sec-head"><h2 data-t="s6">एका दृष्टिक्षेपात जळगाव</h2></div>
+    <div class="stats" id="stats"></div>
+    <p class="updated" data-t="upd3">स्रोत : जनगणना २०११ व महानगरपालिका अभिलेख.</p>
+  </div></section>
+
+  <section id="gallery"><div class="wrap">
+    <div class="sec-head"><h2 data-t="s9">शहराची झलक</h2></div>
+    <div class="gallery">
+      <figure class="shot"><img src="images/photo-1.webp" width="640" height="480" loading="lazy"
+        alt="" ><figcaption><span data-t="g1">केळी उत्पादन</span><span data-t="g1s">अडगाव, जळगाव जिल्हा</span></figcaption></figure>
+      <figure class="shot"><img src="images/photo-2.webp" width="640" height="480" loading="lazy"
+        alt="" ><figcaption><span data-t="g2">शासकीय आयुर्वेद महाविद्यालय</span><span data-t="g2s">व रुग्णालय, जळगाव</span></figcaption></figure>
+      <figure class="shot"><img src="images/photo-3.webp" width="640" height="480" loading="lazy"
+        alt="" ><figcaption><span data-t="g3">जळगाव जंक्शन रेल्वे स्थानक</span><span data-t="g3s">मध्य रेल्वे</span></figcaption></figure>
+      <figure class="shot"><img src="images/photo-4.webp" width="640" height="480" loading="lazy"
+        alt="" ><figcaption><span data-t="g4">जिल्हाधिकारी कार्यालय</span><span data-t="g4s">जळगाव जिल्हा प्रशासन</span></figcaption></figure>
+    </div>
+  </div></section>
+
+  <section class="band" id="govlinks"><div class="wrap">
+    <div class="sec-head"><h2 data-t="s10">महत्त्वाचे शासकीय दुवे</h2></div>
+    <div class="govgrid" id="govLinks"></div>
+    <p class="updated" data-t="upd5">हे दुवे बाह्य शासकीय संकेतस्थळांकडे नेतात. त्या संकेतस्थळांवरील आशयाची जबाबदारी संबंधित विभागाची आहे.</p>
   </div></section>
 
   <section id="help"><div class="wrap">
@@ -704,6 +757,10 @@ html{scroll-padding-top:88px}
     </ul>
     <p class="fnote" data-t="fDNote">बाह्य दुवे नवीन टॅबमध्ये उघडतात.</p></div>
   </div>
+  <div class="fsocial">
+    <span class="k" data-t="fSocK">आम्हाला फॉलो करा</span>
+    <div class="slinks" id="socialLinks"></div>
+  </div>
   <div class="fmeta">
     <div>
       <div class="k" data-t="fOwnK">आशय व देखभाल</div>
@@ -718,8 +775,10 @@ html{scroll-padding-top:88px}
       <div class="v"><time id="fUpd" datetime="2026-10-14">१४ ऑक्टोबर २०२६</time></div>
     </div>
   </div>
-  <p class="fcred"><span data-t="fCredH">छायाचित्र श्रेय</span> — विकिमीडिया कॉमन्स · Wikimedia Commons:
-    Hemantghotkar1 (CC BY-SA 4.0) · HongYu HenzaiSuru (CC0) · Amol Pandharkar (CC0) · HongYu HenzaiSuru (CC BY-SA 4.0) · Anup Sadi (CC BY-SA 4.0) · Hemant Ghotkar (CC BY-SA 4.0). <span data-t="fCredN">नमुन्यापुरती छायाचित्रे; अंतिम संकेतस्थळावर महानगरपालिकेची स्वतःची छायाचित्रे वापरली जातील.</span></p>
+  <details class="fcred">
+    <summary data-t="fCredH">छायाचित्र श्रेय</summary>
+    <p>विकिमीडिया कॉमन्स · Wikimedia Commons: Hemantghotkar1 (CC BY-SA 4.0) · HongYu HenzaiSuru (CC0) · Amol Pandharkar (CC0) · HongYu HenzaiSuru (CC BY-SA 4.0) · Anup Sadi (CC BY-SA 4.0) · Hemant Ghotkar (CC BY-SA 4.0). <span data-t="fCredN">नमुन्यापुरती छायाचित्रे; अंतिम संकेतस्थळावर महानगरपालिकेची स्वतःची छायाचित्रे वापरली जातील.</span></p>
+  </details>
   <p class="fbot"><span data-t="fBot">अंतिम संकेतस्थळावर प्रत्येक पृष्ठावर स्वतंत्र अद्ययावत दिनांक व जबाबदार विभाग दर्शविला जाईल.</span>
     <span class="badge">GIGW 3.0</span><span class="badge">WCAG 2.1 AA</span><span class="badge" data-t="fBadge">मराठी प्रथम</span><span class="badge" data-t="fProto">संकल्पचित्र नमुना · Prototype</span></p>
 </div></footer>
@@ -744,15 +803,24 @@ const T={
  s6:["एका दृष्टिक्षेपात जळगाव","Jalgaon at a glance"], s7:["तक्रार व मदत क्रमांक","Complaint and helpline numbers"],
  s9:["शहराची झलक","The city at a glance"],
  s10:["महत्त्वाचे शासकीय दुवे","Important government links"],
+ s11:["आयुक्तांचा संदेश","Message from the Commissioner"],
+ s12:["अभियाने व योजना","Missions and schemes"],
+ upd6:["या अभियानांची अधिकृत बोधचिन्हे महानगरपालिकेमार्फत पुरविली जातील.",
+       "Official emblems for these missions will be supplied by the Corporation."],
+ msgName:["श्री. आदित्य जिवने (भा.प्र.से.)","Shri Aditya Jiwane, I.A.S."],
+ msgRole:["मा. महानगरपालिका आयुक्त","Municipal Commissioner"],
+ msgP1:["जळगाव शहर महानगरपालिकेच्या संकेतस्थळावर आपले स्वागत आहे. नागरिकांना लागणारी माहिती व सेवा एकाच ठिकाणी, मराठीत आणि सहज उपलब्ध व्हाव्यात हा या संकेतस्थळाचा मुख्य उद्देश आहे.",
+        "Welcome to the website of the Jalgaon City Municipal Corporation. Its purpose is to bring the information and services citizens need into one place, in Marathi, and within easy reach."],
+ msgP2:["कोणतीही सेवा, सूचना अथवा निविदा शोधण्यासाठी वरील शोध पेटीचा उपयोग करावा. संकेतस्थळाबाबत आपल्या सूचना व अभिप्राय आमच्यासाठी महत्त्वाचे आहेत.",
+        "Use the search above to find any service, notice or tender. Your suggestions and feedback about this website matter to us."],
+ msgSig:["— श्री. आदित्य जिवने (भा.प्र.से.), मा. आयुक्त","— Shri Aditya Jiwane, I.A.S., Municipal Commissioner"],
+ msgDraft:["मसुदा — मा. आयुक्तांच्या मान्यतेसाठी","Draft — for the Commissioner's approval"],
  upd5:["हे दुवे बाह्य शासकीय संकेतस्थळांकडे नेतात. त्या संकेतस्थळांवरील आशयाची जबाबदारी संबंधित विभागाची आहे.",
        "These links lead to external government websites. Responsibility for their content rests with the department concerned."],
- sl1:["महानगरपालिका प्रशासकीय इमारत, जळगाव","Corporation administrative building, Jalgaon"],
- sl2:["जळगाव शहर — रात्रीचे दृश्य","Jalgaon city by night"],
- sl3:["जिल्हाधिकारी कार्यालय, जळगाव","District Collectorate, Jalgaon"],
  g1:["केळी उत्पादन","Banana cultivation"], g1s:["अडगाव, जळगाव जिल्हा","Adgaon, Jalgaon district"],
  g2:["शासकीय आयुर्वेद महाविद्यालय","Government Ayurvedic College"], g2s:["व रुग्णालय, जळगाव","and Hospital, Jalgaon"],
  g3:["जळगाव जंक्शन रेल्वे स्थानक","Jalgaon Junction railway station"], g3s:["मध्य रेल्वे","Central Railway"],
- g4:["जळगाव विमानतळ","Jalgaon Airport"], g4s:["हवाई वाहतूक","Air connectivity"],
+ g4:["जिल्हाधिकारी कार्यालय","District Collectorate"], g4s:["जळगाव जिल्हा प्रशासन","Jalgaon district administration"],
  s8:["पदाधिकारी व आयुक्त","Office bearers and the Commissioner"],
  qlH:["जलद दुवे","Quick links"],
  lbLive:["थेट","Live"],
@@ -784,9 +852,16 @@ const T={
  fD2:["महाराष्ट्र शासन","Government of Maharashtra"],
  fD3:["आपले सरकार सेवा हक्क पोर्टल","Aaple Sarkar Right to Service portal"],
  fD4:["महाटेंडर्स — mahatenders.gov.in","MahaTenders — mahatenders.gov.in"],
+ uDemo:["संपादन प्रात्यक्षिक","Demo edit"],
+ dTag:["प्रात्यक्षिक","Demonstration"],
+ dMsg:["मजकुरावर क्लिक करून बदला. छायाचित्रावरील बटणाने छायाचित्र बदला. हे फक्त प्रात्यक्षिक आहे — बदल कोठेही जतन होत नाहीत.",
+       "Click any text to change it. Use the button on a photograph to replace it. This is only a demonstration — nothing is saved anywhere."],
+ dPub:["प्रसिद्ध करा","Publish"],
+ dReset:["पूर्ववत","Reset"],
  fDNote:["बाह्य दुवे नवीन टॅबमध्ये उघडतात.","External links open in a new tab."],
  fBNote:["ही धोरणे महानगरपालिकेच्या मान्यतेनंतर प्रसिद्ध केली जातील.",
          "These policies will be published once approved by the Corporation."],
+ fSocK:["आम्हाला फॉलो करा","Follow us"],
  fOwnK:["आशय व देखभाल","Content and upkeep"],
  fOwnV:["या संकेतस्थळावरील आशय जळगाव शहर महानगरपालिकेच्या मालकीचा असून त्याची देखभाल महानगरपालिकेमार्फत केली जाते.",
         "Content on this website is owned by the Jalgaon City Municipal Corporation and is maintained by the Corporation."],
@@ -833,8 +908,9 @@ const P={ // icon paths
 };
 const ic=(k,c)=>`<svg class="ic ${c||""}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${P[k]||""}</svg>`;
 
-const NAV=[["सेवा","Services","#main"],["सूचना","Notices","#notices"],["निविदा","Tenders","#tenders"],
- ["पदाधिकारी","Office bearers","#bearers"],["शहर","The city","#gallery"],["शासकीय दुवे","Government links","#govlinks"],["पारदर्शकता","Transparency","#transparency"],["विभाग","Departments","#depts"],
+const NAV=[["सेवा","Services","#main"],["सूचना","Notices","#notices"],["योजना","Schemes","#schemes"],
+ ["निविदा","Tenders","#tenders"],["पदाधिकारी","Office bearers","#bearers"],["आयुक्तांचा संदेश","Commissioner","#message"],
+ ["पारदर्शकता","Transparency","#transparency"],["विभाग","Departments","#depts"],["शहर","The city","#gallery"],
  ["माहिती अधिकार","RTI","#transparency"],["पदभरती","Recruitment","#notices"],["संपर्क","Contact","#contact"]];
 
 const SERVICES=[
@@ -922,6 +998,22 @@ const NOTICES=[
 ];
 const ALERTS=[
  {h:["अनधिकृत फलकांची तक्रार","Report an unauthorised hoarding"],m:["टोल फ्री १८००-२३३-११६६ · व्हॉट्सअ‍ॅप व एसएमएसद्वारेही","Toll free 1800-233-1166 · also by WhatsApp and SMS"],i:"megaphone"},
+];
+/* The Corporation's own accounts. Put the address in "u" and the link appears;
+   leave it empty and nothing is rendered, so this can never become a dead link. */
+const SOCIAL=[
+ {n:["फेसबुक","Facebook"],   u:""},
+ {n:["इन्स्टाग्राम","Instagram"], u:""},
+ {n:["एक्स","X"],            u:""},
+ {n:["यूट्यूब","YouTube"],    u:""},
+];
+const MISSIONS=[
+ {i:"waste",  n:["स्वच्छ भारत अभियान","Swachh Bharat Mission"], d:["घनकचरा व्यवस्थापन व हागणदारीमुक्त शहर","Waste management and an open-defecation-free city"]},
+ {i:"water",  n:["अमृत २.०","AMRUT 2.0"], d:["पाणीपुरवठा व मलनिस्सारण सुधारणा","Water supply and sewerage improvement"]},
+ {i:"plan",   n:["प्रधानमंत्री आवास योजना","Pradhan Mantri Awas Yojana"], d:["सर्वांसाठी घरे","Housing for all"]},
+ {i:"doc",    n:["डिजिटल इंडिया","Digital India"], d:["ऑनलाइन सेवा व पारदर्शकता","Online services and transparency"]},
+ {i:"people", n:["स्वाधार व स्माईल योजना","Welfare schemes"], d:["उपेक्षित घटकांचे पुनर्वसन","Rehabilitation of vulnerable groups"]},
+ {i:"light",  n:["राष्ट्रीय स्वच्छ वायु कार्यक्रम","National Clean Air Programme"], d:["हवेच्या गुणवत्तेचे निरीक्षण","Air quality monitoring"]},
 ];
 const GOVLINKS=[
  {i:"doc", n:["भारताचे राष्ट्रीय पोर्टल","National Portal of India"], u:"https://www.india.gov.in"},
@@ -1040,6 +1132,15 @@ function paint(){
   $("#noticeList").innerHTML=NOTICES.map(n=>`<li><span class="tag ${n.c}">${esc(n.k[L])}</span>
     <div class="bd"><div class="ttl">${esc(n.t[L])}</div>
     <div class="meta"><span>${esc(ago(n.m))}</span><span>·</span><span>${esc(n.d[L])}</span></div></div></li>`).join("");
+  { const live = SOCIAL.filter(x=>x.u);
+    $("#socialLinks").innerHTML = live.length
+      ? live.map(x=>`<a class="slink" href="${x.u}" target="_blank" rel="noopener noreferrer">
+          ${ic("megaphone")}${esc(x.n[L])}</a>`).join("")
+      : `<span class="sempty">${esc(L?"Handles to be supplied by the Corporation"
+                                    :"हँडल महानगरपालिकेमार्फत भरावयाचे")}</span>`; }
+  $("#missionGrid").innerHTML=MISSIONS.map(m=>`<div class="mission">
+    <div class="slot">${ic(m.i)}</div>
+    <div><div class="n">${esc(m.n[L])}</div><div class="d">${esc(m.d[L])}</div></div></div>`).join("");
   $("#govLinks").innerHTML=GOVLINKS.map(g=>`<a class="govlink" href="${g.u}" target="_blank" rel="noopener noreferrer">
     ${ic(g.i)}<div><div class="n">${esc(g.n[L])}</div><div class="u">${esc(g.u.replace(/^https:\/\//,""))}</div></div>
     <span class="ext" aria-hidden="true">↗</span></a>`).join("");
@@ -1062,6 +1163,7 @@ function paint(){
   if($("#detail").classList.contains("on")) openSvc(current,true);
   search();
   if(window.motion) window.motion();
+  if(typeof demoOn !== "undefined" && demoOn) demoApply();
 }
 
 /* ── the notice ticker ───────────────────────────────────────────────────────
@@ -1128,6 +1230,125 @@ function setTickerState(paused){
     : (L ? "Pause the scrolling notices"  : "सूचना थांबवा"));
 }
 
+/* ── editing demonstration ───────────────────────────────────────────────────
+   Shows the Corporation's staff what changing the site will feel like. Text
+   edits are written back into the language pack, so they survive a redraw and
+   a language switch — which is also how the parity check below has something
+   real to complain about. Nothing leaves the browser. */
+let demoOn = false;
+const demoOriginal = JSON.parse(JSON.stringify(T));
+
+function demoToggle(){
+  demoOn = !demoOn;
+  document.documentElement.setAttribute("data-demo", demoOn ? "on" : "off");
+  $("#demoBar").hidden = !demoOn;
+  $("#demo").setAttribute("aria-pressed", String(demoOn));
+  $("#dResult").hidden = true;
+  demoApply();
+}
+
+function demoApply(){
+  /* text: every translated string on the page becomes editable */
+  document.querySelectorAll("[data-t]").forEach(el => {
+    if(el.closest(".demobar") || el.classList.contains("ubtn")) return;
+    if(demoOn){
+      el.setAttribute("contenteditable", "true");
+      el.setAttribute("spellcheck", "false");
+      if(!el.dataset.dWired){
+        el.dataset.dWired = "1";
+        el.addEventListener("blur", () => {
+          const k = el.dataset.t;
+          if(T[k]) T[k][L] = el.textContent.trim();
+        });
+        el.addEventListener("keydown", ev => { if(ev.key === "Enter"){ ev.preventDefault(); el.blur(); } });
+      }
+    } else {
+      el.removeAttribute("contenteditable");
+    }
+  });
+
+  /* photographs: a replace button on each one */
+  document.querySelectorAll(".shot, .hslide, .bearer .portrait").forEach(fig => {
+    const img = fig.querySelector("img");
+    if(!img) return;
+    fig.classList.add("dwrap");
+    let btn = fig.querySelector(".dimg");
+    if(demoOn && !btn){
+      btn = document.createElement("button");
+      btn.type = "button"; btn.className = "dimg";
+      btn.textContent = L ? "Replace" : "बदला";
+      btn.addEventListener("click", () => demoReplace(img));
+      fig.appendChild(btn);
+    } else if(btn){
+      if(demoOn) btn.textContent = L ? "Replace" : "बदला"; else btn.remove();
+    }
+  });
+}
+
+function demoReplace(img){
+  const inp = document.createElement("input");
+  inp.type = "file"; inp.accept = "image/*";
+  inp.addEventListener("change", () => {
+    const f = inp.files && inp.files[0];
+    if(!f) return;
+    const rd = new FileReader();
+    rd.onload = () => {
+      img.src = rd.result;
+      img.removeAttribute("srcset");
+      const pic = img.closest("picture");
+      if(pic) pic.querySelectorAll("source").forEach(x => x.remove());
+      /* the alternative text is asked for every time, because the real system
+         will not let the page save without it */
+      const alt = window.prompt(L
+        ? "Alternative text for this photograph (required):"
+        : "या छायाचित्रासाठी पर्यायी मजकूर (आवश्यक) :", img.alt || "");
+      img.alt = (alt || "").trim();
+      img.dataset.dChanged = "1";
+    };
+    rd.readAsDataURL(f);
+  });
+  inp.click();
+}
+
+function demoPublish(){
+  const box = $("#dResult");
+  const missing = [];
+  Object.keys(T).forEach(k => {
+    const mr = (T[k][0] || "").trim(), en = (T[k][1] || "").trim();
+    if(!mr || !en) missing.push(k);
+  });
+  const noAlt = [...document.querySelectorAll("img[data-d-changed]")].filter(i => !i.alt.trim()).length;
+
+  const head = L ? "Checks before publishing" : "प्रसिद्ध करण्यापूर्वीची तपासणी";
+  const rows = [];
+  rows.push(missing.length
+    ? `<span class="no">${L ? "Language parity: failed" : "भाषा समतुल्यता : अपयशी"}</span> — ` +
+      (L ? `${missing.length} item(s) filled in one language only.`
+         : `${dev(missing.length)} नोंदी केवळ एकाच भाषेत भरलेल्या आहेत.`)
+    : `<span class="ok">${L ? "Language parity: passed" : "भाषा समतुल्यता : पूर्ण"}</span>`);
+  rows.push(noAlt
+    ? `<span class="no">${L ? "Alternative text: failed" : "पर्यायी मजकूर : अपयशी"}</span> — ` +
+      (L ? `${noAlt} photograph(s) without alternative text.` : `${dev(noAlt)} छायाचित्रांना पर्यायी मजकूर नाही.`)
+    : `<span class="ok">${L ? "Alternative text: passed" : "पर्यायी मजकूर : पूर्ण"}</span>`);
+
+  const verdict = (missing.length || noAlt)
+    ? (L ? "The real system would refuse to publish and return the page to the editor."
+         : "प्रत्यक्ष प्रणाली प्रसिद्धी नाकारेल व पृष्ठ संपादकाकडे परत पाठवेल.")
+    : (L ? "The real system would send this to the approving officer, not straight to the public site."
+         : "प्रत्यक्ष प्रणाली हे मंजुरी अधिकाऱ्याकडे पाठवेल — थेट संकेतस्थळावर नाही.");
+
+  box.innerHTML = `<b>${head}</b><ul><li>${rows.join("</li><li>")}</li></ul>
+    <div style="margin-top:6px;opacity:.9">${verdict}</div>`;
+  box.hidden = false;
+}
+
+function demoReset(){
+  Object.keys(demoOriginal).forEach(k => { T[k] = demoOriginal[k].slice(); });
+  document.querySelectorAll("img[data-d-changed]").forEach(i => i.removeAttribute("data-d-changed"));
+  $("#dResult").hidden = true;
+  location.reload();
+}
+
 function search(){
   const q=$("#q").value.trim().toLowerCase(), box=$("#results");
   if(!q){ box.className=""; box.innerHTML=""; return; }
@@ -1164,6 +1385,9 @@ document.querySelectorAll("[data-step]").forEach(b=>b.onclick=()=>{
   document.documentElement.style.setProperty("--step",b.dataset.step);
   document.querySelectorAll("[data-step]").forEach(o=>o.setAttribute("aria-pressed",String(o===b)));
 });
+$("#demo").onclick=demoToggle;
+$("#dPublish").onclick=demoPublish;
+$("#dReset").onclick=demoReset;
 $("#hc").onclick=()=>{ const on=document.documentElement.getAttribute("data-hc")==="on";
   document.documentElement.setAttribute("data-hc",on?"off":"on"); $("#hc").setAttribute("aria-pressed",String(!on)); };
 
