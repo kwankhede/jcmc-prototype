@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="mr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Register a complaint and receive a reference number.">
+<title>तक्रार नोंदवा · जळगाव शहर महानगरपालिका</title>
+<link rel="icon" type="image/png" href="images/favicon.png">
+<link rel="apple-touch-icon" href="images/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+Devanagari:wght@700&family=Noto+Sans+Devanagari:wght@400;700&display=swap">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<a class="skip" href="#main" data-t="skip">मुख्य मजकुराकडे जा</a>
+
+<div class="util"><div class="wrap">
+  <a class="uhelp" href="index.html#help"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6.5 3h3l1.5 4-2 1.5a12 12 0 0 0 5.5 5.5L16 12l4 1.5v3a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4 6.2 2 2 0 0 1 6 4Z"/></svg><span data-t="uHelp">मदत क्रमांक</span></a>
+  <span class="ugroup">
+    <button class="ubtn" id="mr" aria-pressed="true">मराठी</button>
+    <button class="ubtn" id="en" aria-pressed="false">English</button>
+  </span>
+  <span class="ugroup sp">
+    <span class="lbl" data-t="txtsize">अक्षर आकार</span>
+    <button class="ubtn" data-step="0.9" aria-pressed="false">A−</button>
+    <button class="ubtn" data-step="1" aria-pressed="true">A</button>
+    <button class="ubtn" data-step="1.22" aria-pressed="false">A+</button>
+  </span>
+  <button class="ubtn" id="hc" aria-pressed="false" data-t="contrast">उच्च विरोधाभास</button>
+</div></div>
+
+<header class="mast"><div class="wrap">
+  <a class="masthome" href="index.html">
+  <picture>
+    <source srcset="images/logo.webp" type="image/webp">
+    <img class="seal" src="images/logo.png" width="180" height="180" alt="" aria-hidden="true">
+  </picture>
+  <div>
+    <div class="t1" translate="no">जळगाव शहर महानगरपालिका</div>
+    <div class="t2" translate="no">Jalgaon City Municipal Corporation</div>
+    <div class="t3" data-t="state">महाराष्ट्र शासन · Government of Maharashtra</div>
+  </div></a>
+  <div class="est"><b data-t="estA">स्थापना २००३</b><br><span data-t="estB">साक्षर शहर
+सुंदर शहर
+हिरवेगार शहर</span></div>
+</div></header>
+
+<nav class="main" aria-label="Primary"><div class="wrap"><ul id="nav"></ul></div></nav>
+<nav class="crumbs" aria-label="Breadcrumb"><div class="wrap"><ol><li><a href="index.html" data-t="home"></a></li><li aria-current="page"><span data-t="gName"></span></li></ol></div></nav>
+<main id="main"><div class="wrap">
+  <div class="pghead">
+    <h1 data-t="gName">तक्रार नोंदवा</h1>
+    <p class="pglead" data-t="gLead">तक्रार नोंदविल्यावर संदर्भ क्रमांक मिळेल. त्या क्रमांकाने तक्रारीची सद्यस्थिती कधीही तपासता येईल.</p>
+    <p><span class="slot-chip" data-t="gDemo">प्रात्यक्षिक — हा अर्ज कोठेही पाठवला जात नाही.</span></p>
+  </div>
+  <div class="pggrid">
+    <div>
+      <div class="errsum" id="errSum" tabindex="-1" role="alert" hidden>
+        <h2 data-t="gErrH">अर्जात त्रुटी आहेत</h2>
+        <ul id="errList"></ul>
+      </div>
+      <div class="okbox" id="okBox" tabindex="-1" hidden></div>
+
+      <form class="gform" id="gform" novalidate>
+        <div class="field">
+          <label for="gType"><span data-t="gTypeL">तक्रारीचा प्रकार</span> <span class="req" aria-hidden="true">*</span></label>
+          <select id="gType" required aria-required="true"></select>
+          <p class="err" id="gType-e" hidden></p>
+        </div>
+        <div class="field">
+          <label for="gWard"><span data-t="gWardL">प्रभाग</span> <span class="req" aria-hidden="true">*</span></label>
+          <select id="gWard" required aria-required="true"></select>
+          <p class="hint" data-t="gWardH">प्रभाग माहीत नसल्यास मुख्यपृष्ठावरील “माझा प्रभाग शोधा” वापरा.</p>
+          <p class="err" id="gWard-e" hidden></p>
+        </div>
+        <div class="field">
+          <label for="gText"><span data-t="gTextL">तक्रारीचा तपशील</span> <span class="req" aria-hidden="true">*</span></label>
+          <textarea id="gText" rows="5" required aria-required="true" aria-describedby="gText-h"></textarea>
+          <p class="hint" id="gText-h" data-t="gTextH">ठिकाण, कधीपासूनची अडचण व इतर आवश्यक तपशील लिहा.</p>
+          <p class="err" id="gText-e" hidden></p>
+        </div>
+        <div class="field">
+          <label for="gName2"><span data-t="gNameL">तुमचे नाव</span> <span class="req" aria-hidden="true">*</span></label>
+          <input id="gName2" type="text" required aria-required="true" autocomplete="name">
+          <p class="err" id="gName2-e" hidden></p>
+        </div>
+        <div class="field">
+          <label for="gTel"><span data-t="gTelL">मोबाइल क्रमांक</span> <span class="req" aria-hidden="true">*</span></label>
+          <input id="gTel" type="tel" inputmode="numeric" required aria-required="true" autocomplete="tel" aria-describedby="gTel-h">
+          <p class="hint" id="gTel-h" data-t="gTelH">१० अंकी क्रमांक. सद्यस्थिती एसएमएसद्वारे कळविली जाईल.</p>
+          <p class="err" id="gTel-e" hidden></p>
+        </div>
+        <div class="field">
+          <label for="gMail"><span data-t="gMailL">ई-मेल</span> <span class="opt" data-t="gOpt">(ऐच्छिक)</span></label>
+          <input id="gMail" type="email" autocomplete="email">
+          <p class="err" id="gMail-e" hidden></p>
+        </div>
+        <button class="wardbtn" type="submit" data-t="gSubmit">तक्रार नोंदवा</button>
+      </form>
+    </div>
+    <aside class="pgside">
+      <h2 data-t="gSideH">पुढे काय होते</h2>
+      <ol class="svcsteps" id="gFlow"></ol>
+      <h2 data-t="gTrackH">आधीची तक्रार</h2>
+      <p class="sidenote" data-t="gTrackN">संदर्भ क्रमांकाने सद्यस्थिती तपासण्याची सुविधा याच पृष्ठावर येईल.</p>
+    </aside>
+  </div>
+</div></main>
+<footer id="contact"><div class="wrap">
+  <div class="fgrid">
+    <div><h3 data-t="fA">संपर्क</h3><ul>
+      <li data-t="fA1">आयुक्त कार्यालय, शिवाजी नगर, जळगाव ४२५००१</li>
+      <li class="fdir"><a href="https://www.google.com/maps/search/?api=1&amp;query=Jalgaon+City+Municipal+Corporation%2C+Shivaji+Nagar%2C+Jalgaon" target="_blank" rel="noopener noreferrer"><svg class="pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg><span data-t="fA4">नकाशावर पहा व दिशा मिळवा</span></a></li>
+      <li data-t="fA3">कार्यालयीन वेळ : सोमवार ते शनिवार</li>
+    </ul></div>
+    <div><h3 data-t="fB">संकेतस्थळ धोरणे</h3><ul>
+      <li data-t="fB1">स्वामित्व हक्क धोरण</li><li data-t="fB2">गोपनीयता धोरण</li>
+      <li data-t="fB5">सुलभता विवरणपत्र</li><li data-t="fB4">अटी व शर्ती</li>
+    </ul></div>
+    <div><h3 data-t="fC">मदत</h3><ul>
+      <li><a href="index.html#ward" data-t="s13">माझा प्रभाग शोधा</a></li>
+      <li><a href="notices.html" data-t="s14">सूचना व दस्तऐवज</a></li>
+      <li><a href="charter.html" data-t="fC6">नागरिकांची सनद</a></li>
+      <li><a href="directory.html" data-t="oName">अधिकारी संपर्क सूची</a></li>
+      <li><a href="grievance.html" data-t="eL4">तक्रार नोंदवा</a></li>
+    </ul></div>
+  </div>
+  <p class="fbot"><span data-t="fBot">अंतिम संकेतस्थळावर प्रत्येक पृष्ठावर स्वतंत्र अद्ययावत दिनांक व जबाबदार विभाग दर्शविला जाईल.</span>
+    <span class="badge">GIGW 3.0</span><span class="badge">WCAG 2.1 AA</span><span class="badge" data-t="fProto">संकल्पचित्र नमुना · Prototype</span></p>
+</div></footer>
+<script>
+const T={
+ skip:["मुख्य मजकुराकडे जा","Skip to main content"],
+ uHelp:["मदत क्रमांक","Helplines"],
+ txtsize:["अक्षर आकार","Text size"],
+ contrast:["उच्च विरोधाभास","High contrast"],
+ state:["महाराष्ट्र शासन · Government of Maharashtra","महाराष्ट्र शासन · Government of Maharashtra"],
+ estA:["स्थापना २००३","Established 2003"],
+ estB:["साक्षर शहर\nसुंदर शहर\nहिरवेगार शहर","A literate city\nA beautiful city\nA green city"],
+ fA:["संपर्क","Contact"],
+ fA1:["आयुक्त कार्यालय, शिवाजी नगर, जळगाव ४२५००१","Office of the Commissioner, Shivaji Nagar, Jalgaon 425001"],
+ fA3:["कार्यालयीन वेळ : सोमवार ते शनिवार","Office hours: Monday to Saturday"],
+ fA4:["नकाशावर पहा व दिशा मिळवा","View on the map and get directions"],
+ fB:["संकेतस्थळ धोरणे","Website policies"],
+ fB1:["स्वामित्व हक्क धोरण","Copyright policy"],
+ fB2:["गोपनीयता धोरण","Privacy policy"],
+ fB4:["अटी व शर्ती","Terms and conditions"],
+ fB5:["सुलभता विवरणपत्र","Accessibility statement"],
+ fC:["मदत","Help"],
+ fC4:["वारंवार विचारले जाणारे प्रश्न","Frequently asked questions"],
+ fC6:["नागरिकांची सनद","Citizen's charter"],
+ s13:["माझा प्रभाग शोधा","Find my ward"],
+ s14:["सूचना व दस्तऐवज","Notices and documents"],
+ fBot:["अंतिम संकेतस्थळावर प्रत्येक पृष्ठावर स्वतंत्र अद्ययावत दिनांक व जबाबदार विभाग दर्शविला जाईल.",
+       "On the final website every page will carry its own last-updated date and responsible department."],
+ fProto:["संकल्पचित्र नमुना · Prototype","Design prototype · not the live site"],
+ home:["मुख्यपृष्ठ","Home"],
+ oName:["अधिकारी संपर्क सूची","Officer directory"],
+ eL4:["तक्रार नोंदवा","Register a complaint"],
+
+ gName:["तक्रार नोंदवा","Register a complaint"],
+ gLead:["तक्रार नोंदविल्यावर संदर्भ क्रमांक मिळेल. त्या क्रमांकाने तक्रारीची सद्यस्थिती कधीही तपासता येईल.",
+        "You will be given a reference number. With that number you can check the status of your complaint at any time."],
+ gDemo:["प्रात्यक्षिक — हा अर्ज कोठेही पाठवला जात नाही.","Demonstration — this form is not sent anywhere."],
+ gErrH:["अर्जात त्रुटी आहेत","There are problems with this form"],
+ gTypeL:["तक्रारीचा प्रकार","Type of complaint"],
+ gWardL:["प्रभाग","Ward"],
+ gWardH:["प्रभाग माहीत नसल्यास मुख्यपृष्ठावरील “माझा प्रभाग शोधा” वापरा.",
+         "If you do not know your ward, use “Find my ward” on the homepage."],
+ gTextL:["तक्रारीचा तपशील","Details of the complaint"],
+ gTextH:["ठिकाण, कधीपासूनची अडचण व इतर आवश्यक तपशील लिहा.",
+         "Include the location, how long the problem has existed, and anything else that would help."],
+ gNameL:["तुमचे नाव","Your name"],
+ gTelL:["मोबाइल क्रमांक","Mobile number"],
+ gTelH:["१० अंकी क्रमांक. सद्यस्थिती एसएमएसद्वारे कळविली जाईल.",
+        "Ten digits. Status updates will be sent by SMS."],
+ gMailL:["ई-मेल","Email"], gOpt:["(ऐच्छिक)","(optional)"],
+ gSubmit:["तक्रार नोंदवा","Register the complaint"],
+ gSideH:["पुढे काय होते","What happens next"],
+ gTrackH:["आधीची तक्रार","An earlier complaint"],
+ gTrackN:["संदर्भ क्रमांकाने सद्यस्थिती तपासण्याची सुविधा याच पृष्ठावर येईल.",
+          "Checking a complaint's status by reference number will live on this page."],
+ gPick:["निवडा","Choose one"],
+ eReq:["ही माहिती आवश्यक आहे.","This is required."],
+ eTel:["कृपया १० अंकी मोबाइल क्रमांक लिहा.","Please enter a ten-digit mobile number."],
+ eMail:["कृपया वैध ई-मेल पत्ता लिहा.","Please enter a valid email address."],
+ okH:["तक्रार नोंदविली गेली","Your complaint has been registered"],
+ okRef:["संदर्भ क्रमांक","Reference number"],
+ okBody:["हा क्रमांक जतन करा. सद्यस्थिती एसएमएसद्वारे कळविली जाईल. लोकसेवा हक्क अधिनियमानुसार तक्रार निवारणाची मुदत २१ कामकाजाचे दिवस आहे.",
+         "Keep this number. Status updates will be sent by SMS. Under the Right to Public Services Act, the timeline for redressal is 21 working days."],
+ okAgain:["आणखी एक तक्रार नोंदवा","Register another complaint"],
+};
+
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const dev=s=>String(s).replace(/[0-9]/g,d=>"०१२३४५६७८९"[d]);
+let L=0;
+
+const NAV=[["सेवा","Services","index.html#main"],["माझा प्रभाग","My ward","index.html#ward"],
+ ["सूचना","Notices","notices.html"],["योजना","Schemes","index.html#schemes"],
+ ["निविदा","Tenders","index.html#tenders"],["पदाधिकारी","Office bearers","index.html#bearers"],
+ ["पारदर्शकता","Transparency","index.html#transparency"],["विभाग","Departments","index.html#depts"],
+ ["माहिती अधिकार","RTI","index.html#transparency"],["संपर्क","Contact","#contact"]];
+
+function paintChrome(){
+  document.documentElement.lang = L ? "en" : "mr";
+  $("#nav").innerHTML = NAV.map(n=>`<li><a href="${n[2]}">${esc(n[L])}</a></li>`).join("");
+  $$("[data-t]").forEach(el=>{ const v=T[el.dataset.t]; if(v) el.textContent=v[L]; });
+  $("#mr").setAttribute("aria-pressed",String(L===0));
+  $("#en").setAttribute("aria-pressed",String(L===1));
+  if(window.paintPage) window.paintPage();
+}
+function setLang(n){ L=n; paintChrome(); }
+
+document.addEventListener("DOMContentLoaded",()=>{
+  $("#mr").onclick=()=>setLang(0);
+  $("#en").onclick=()=>setLang(1);
+  $$("[data-step]").forEach(b=>b.onclick=()=>{
+    document.documentElement.style.setProperty("--step",b.dataset.step);
+    $$("[data-step]").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));
+  });
+  $("#hc").onclick=()=>{
+    const on=document.documentElement.getAttribute("data-hc")==="on";
+    document.documentElement.setAttribute("data-hc",on?"off":"on");
+    $("#hc").setAttribute("aria-pressed",String(!on));
+  };
+  paintChrome();
+});
+
+
+const GTYPES=[["घनकचरा व स्वच्छता","Solid waste and sanitation"],["पाणीपुरवठा","Water supply"],
+ ["पथदिवे","Street lighting"],["रस्ते व खड्डे","Roads and potholes"],["मलनिस्सारण","Drainage"],
+ ["अनधिकृत बांधकाम","Unauthorised construction"],["अनधिकृत फलक","Unauthorised hoardings"],
+ ["ध्वनिप्रदूषण","Noise pollution"],["भटकी जनावरे","Stray animals"],["इतर","Other"]];
+const GFLOW=[
+ ["तक्रार संबंधित विभागाकडे पाठवली जाते","The complaint is routed to the relevant department"],
+ ["संदर्भ क्रमांकासह पोचपावती एसएमएसने येते","An acknowledgement with the reference number arrives by SMS"],
+ ["विभाग कार्यवाही करून सद्यस्थिती नोंदवतो","The department acts and records the status"],
+ ["२१ कामकाजाचे दिवसांत निवारण अपेक्षित","Redressal is expected within 21 working days"],
+];
+const num=n=>L?String(n):dev(n);
+
+function paintPage(){
+  const kt=$("#gType").value, kw=$("#gWard").value;
+  $("#gType").innerHTML=`<option value="">${esc(T.gPick[L])}</option>`+
+    GTYPES.map((g,i)=>`<option value="${i}">${esc(g[L])}</option>`).join("");
+  $("#gWard").innerHTML=`<option value="">${esc(T.gPick[L])}</option>`+
+    Array.from({length:19},(_,i)=>`<option value="${i+1}">${L?`Ward ${i+1}`:`प्रभाग ${dev(i+1)}`}</option>`).join("");
+  $("#gType").value=kt; $("#gWard").value=kw;
+  $("#gFlow").innerHTML=GFLOW.map(f=>`<li>${esc(f[L])}</li>`).join("");
+}
+
+function fieldErr(id,msg){
+  const el=$("#"+id), e=$("#"+id+"-e");
+  if(msg){ e.textContent=msg; e.hidden=false; el.setAttribute("aria-invalid","true");
+    el.setAttribute("aria-describedby",(el.dataset.desc||"")+" "+id+"-e"); }
+  else { e.hidden=true; el.removeAttribute("aria-invalid");
+    if(el.dataset.desc) el.setAttribute("aria-describedby",el.dataset.desc); else el.removeAttribute("aria-describedby"); }
+}
+function validate(){
+  const bad=[];
+  const req=[["gType",T.gTypeL],["gWard",T.gWardL],["gText",T.gTextL],["gName2",T.gNameL],["gTel",T.gTelL]];
+  req.forEach(([id,lab])=>{
+    const v=$("#"+id).value.trim();
+    if(!v){ fieldErr(id,T.eReq[L]); bad.push([id,lab[L]+" — "+T.eReq[L]]); }
+    else fieldErr(id,"");
+  });
+  const tel=$("#gTel").value.replace(/\D/g,"");
+  if($("#gTel").value.trim() && tel.length!==10){
+    fieldErr("gTel",T.eTel[L]); bad.push(["gTel",T.gTelL[L]+" — "+T.eTel[L]]);
+  }
+  const mail=$("#gMail").value.trim();
+  if(mail && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(mail)){
+    fieldErr("gMail",T.eMail[L]); bad.push(["gMail",T.gMailL[L]+" — "+T.eMail[L]]);
+  } else fieldErr("gMail","");
+  return bad;
+}
+function ref(){
+  const d=new Date(), p=n=>String(n).padStart(2,"0");
+  return "JCMC/"+d.getFullYear()+"/"+p(d.getMonth()+1)+p(d.getDate())+"/"+
+    String(Math.floor(Math.random()*9000)+1000);
+}
+document.addEventListener("DOMContentLoaded",()=>{
+  /* remember any description a field already had, so an error message adds to
+     it rather than replacing the hint the citizen still needs */
+  ["gText","gTel"].forEach(id=>{ const el=$("#"+id);
+    el.dataset.desc=el.getAttribute("aria-describedby")||""; });
+
+  $("#gform").addEventListener("submit",ev=>{
+    ev.preventDefault();
+    const bad=validate(), sum=$("#errSum");
+    if(bad.length){
+      $("#errList").innerHTML=bad.map(b=>`<li><a href="#${b[0]}">${esc(b[1])}</a></li>`).join("");
+      sum.hidden=false; sum.focus();
+      return;
+    }
+    sum.hidden=true;
+    const box=$("#okBox");
+    box.innerHTML=`<h2>${esc(T.okH[L])}</h2>
+      <p class="okref"><span>${esc(T.okRef[L])}</span><strong>${ref()}</strong></p>
+      <p>${esc(T.okBody[L])}</p>
+      <p><button class="fclear" type="button" id="gAgain">${esc(T.okAgain[L])}</button></p>`;
+    box.hidden=false; $("#gform").hidden=true; box.focus();
+    $("#gAgain").onclick=()=>{ $("#gform").reset(); $("#gform").hidden=false; box.hidden=true;
+      ["gType","gWard","gText","gName2","gTel","gMail"].forEach(i=>fieldErr(i,"")); $("#gType").focus(); };
+  });
+});
+
+</script>
+
+</body>
+</html>
