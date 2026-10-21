@@ -212,6 +212,8 @@ button{font-family:inherit;font-size:inherit;cursor:pointer}
 .wardfacts{display:grid;grid-template-columns:auto 1fr;gap:7px 14px;margin:14px 0 0;font-size:.88em}
 .wardfacts dt{color:var(--muted)}
 .wardfacts dd{margin:0}
+.wardmaps{display:inline-flex;align-items:center;gap:2px;margin-top:14px;font-weight:700;
+  font-size:.88em;color:var(--primary)}
 .wardmsg{background:var(--accent-soft);border:1px solid color-mix(in srgb,var(--accent) 30%,transparent);
   border-radius:var(--r);padding:12px 15px;font-size:.9em;line-height:1.55}
 .wardpriv{font-size:.78em;color:var(--muted);margin:14px 0 0;max-width:46ch}
@@ -946,8 +948,9 @@ const T={
           "Your location appears to be outside the Jalgaon City Municipal Corporation area."],
  wardNoGeo:["या ब्राउझरमध्ये ठिकाण सुविधा उपलब्ध नाही. वरील यादीतून प्रभाग निवडा.",
             "This browser does not offer location. Please pick a ward from the list."],
- wardPriv:["तुमचे ठिकाण तुमच्याच उपकरणावर तपासले जाते. ते कोठेही पाठवले अथवा साठवले जात नाही.",
-           "Your location is checked on your own device. It is never sent anywhere or stored."],
+ wardMaps:["Google नकाशावर माझे ठिकाण पहा","See my location on Google Maps"],
+ wardPriv:["तुमचे ठिकाण तुमच्याच उपकरणावर तपासले जाते; ते महानगरपालिकेकडे पाठवले अथवा साठवले जात नाही. वरील Google नकाशाचा दुवा उघडल्यासच तुमचे ठिकाण Google कडे जाते.",
+           "Your location is checked on your own device; it is not sent to the Corporation or stored. It reaches Google only if you choose to open the Google Maps link above."],
  wardSample:["नमुना सीमा — प्रत्यक्ष प्रभाग रचना महानगरपालिकेमार्फत पुरविली जाईल",
              "Sample boundaries — the actual ward delimitation will be supplied by the Corporation"],
  updFmt:["प्रत्येक दस्तऐवजाचा आकार व स्वरूप आशय प्रणालीकडून आपोआप दर्शविले जाईल.",
@@ -1270,8 +1273,10 @@ function paint(){
     <ul>${g.s.map(x=>`<li><a href="#depts">${esc(x[L])}</a></li>`).join("")}</ul></div>`).join("");
   $("#wardSel").innerHTML=`<option value="">${esc(T.wardPick[L])}</option>`+
     WARDS.map((_,i)=>`<option value="${i}">${esc(T.wardNoK[L])} ${L?(i+1):dev(i+1)}</option>`).join("");
-  if(wardSel>=0) $("#wardSel").value=String(wardSel);
   wardDraw();
+  /* the result card lives outside the language pack's reach, so a switch has
+     to redraw it or it sits there in the language the citizen just left */
+  if(wardSel>=0) wardShow(wardSel);
   $("#helps").innerHTML=HELPS.map(h=>`<div class="help">${ic(h[2])}<div><div class="n">${esc(L?h[1]:h[0])}</div>
     <div class="v">${esc(h[3]==="—"?(L?"Department line — see directory":"विभागीय क्रमांक — संपर्क सूची पहा"):h[3])}</div></div></div>`).join("");
   if($("#detail").classList.contains("on")) openSvc(current,true);
@@ -1488,7 +1493,7 @@ function wardAt(lat,lng){
   return -1;
 }
 
-let wardSel=-1;
+let wardSel=-1, wardPos=null;
 function wardDraw(){
   const path=WARDS.map((f,i)=>{
     let d="M"+f[0]+" "+f[1];
@@ -1520,7 +1525,9 @@ function wardShow(i){
       <dt>${esc(T.wardOff[L])}</dt><dd>${slot("wardTBD")}</dd>
       <dt>${esc(T.wardRep[L])}</dt><dd>${slot("wardTBD")}</dd>
       <dt>${esc(T.wardTel[L])}</dt><dd>${slot("wardTBD")}</dd>
-    </dl>`);
+    </dl>`+(wardPos?`<a class="wardmaps" target="_blank" rel="noopener noreferrer"
+      href="https://www.google.com/maps/search/?api=1&query=${wardPos}">
+      ${esc(T.wardMaps[L])}<span aria-hidden="true"> ↗</span></a>`:""));
   $("#wardSel").value=String(i);
 }
 
@@ -1545,6 +1552,7 @@ function wardLocate(){
   };
 
   navigator.geolocation.getCurrentPosition(done(pos=>{
+    wardPos=pos.coords.latitude.toFixed(5)+","+pos.coords.longitude.toFixed(5);
     const i=wardAt(pos.coords.latitude,pos.coords.longitude);
     if(i<0){ wardSel=-1; wardDraw(); wardSay(esc(T.wardOut[L]),"wardmsg"); }
     else wardShow(i);
@@ -1590,7 +1598,7 @@ document.querySelectorAll("[data-step]").forEach(b=>b.onclick=()=>{
   document.querySelectorAll("[data-step]").forEach(o=>o.setAttribute("aria-pressed",String(o===b)));
 });
 $("#wardGeo").onclick=wardLocate;
-$("#wardSel").onchange=e=>{ const v=e.target.value; if(v!=="") wardShow(+v); };
+$("#wardSel").onchange=e=>{ const v=e.target.value; if(v!==""){ wardPos=null; wardShow(+v); } };
 $("#demo").onclick=demoToggle;
 $("#dPublish").onclick=demoPublish;
 $("#dReset").onclick=demoReset;
