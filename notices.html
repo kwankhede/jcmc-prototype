@@ -172,23 +172,24 @@ const dev=s=>String(s).replace(/[0-9]/g,d=>"०१२३४५६७८९"[d]);
 let L=0;
 
 const NAV=[
- ["सेवा","Services","index.html#main"],
- ["माझा प्रभाग","My ward","index.html#ward"],
+ ["मुख्यपृष्ठ","Home","index.html"],
+ ["सेवा","Services","services.html"],
+ ["माझा प्रभाग","My ward","ward.html"],
  ["सूचना व दस्तऐवज","Notices","notices.html"],
- ["निविदा","Tenders","index.html#tenders"],
- ["विभाग","Departments","index.html#depts"],
- ["पदाधिकारी","Office bearers","index.html#bearers"],
+ ["निविदा","Tenders","tenders.html"],
+ ["विभाग","Departments","departments.html"],
+ ["पदाधिकारी","Office bearers","bearers.html"],
  ["अधिकारी सूची","Officer directory","directory.html"],
  ["नागरिकांची सनद","Citizen's charter","charter.html"],
- ["माहिती अधिकार","RTI","index.html#transparency"],
+ ["माहिती अधिकार","RTI","rti.html"],
  ["तक्रार नोंदवा","Complaint","grievance.html"],
- ["संपर्क","Contact","#contact"]];
+ ["संपर्क","Contact","contact.html"]];
 
 function paintChrome(){
   document.documentElement.lang = L ? "en" : "mr";
   const here=location.pathname.split("/").pop()||"index.html";
   const cur=n=>{
-    if(window.navParent) return n[2].endsWith(window.navParent);
+    if(window.navParent) return n[2]===window.navParent;
     const f=n[2].split("#")[0]; return (f||"index.html")===here &&
       !(here==="index.html"&&n[2].startsWith("#")&&n[2]!=="#main");};
   $("#nav").innerHTML = NAV.map(n=>`<li><a href="${n[2]}"${cur(n)?' aria-current="page"':""}>${esc(n[L])}</a></li>`).join("");

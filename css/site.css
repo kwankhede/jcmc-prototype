@@ -353,6 +353,12 @@ main{display:block}
   border-radius:8px;padding:9px 15px;text-decoration:none;color:var(--primary);font-weight:700;font-size:.9em}
 .elinks a:hover{border-color:var(--primary)}
 
+.dgmore{margin:12px 0 0;font-size:.88em}
+.rlist{margin:0;padding-inline-start:22px;display:flex;flex-direction:column;gap:7px;
+  font-size:.93em;line-height:1.6}
+.rlist li::marker{color:var(--primary);font-weight:700}
+.doc .dmeta a{color:var(--primary);font-weight:700}
+
 /* important government links */
 .govgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(224px,1fr));gap:11px;align-items:start}
 .govlink{display:flex;gap:11px;align-items:flex-start;background:var(--surface);

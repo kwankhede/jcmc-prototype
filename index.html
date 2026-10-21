@@ -291,6 +291,7 @@
 </div></footer>
 
 
+<script src="js/ward.js"></script>
 <script>
 const T={
  skip:["मुख्य मजकुराकडे जा","Skip to main content"],
@@ -448,17 +449,18 @@ const P={ // icon paths
 const ic=(k,c)=>`<svg class="ic ${c||""}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${P[k]||""}</svg>`;
 
 const NAV=[
- ["सेवा","Services","#main"],
- ["माझा प्रभाग","My ward","#ward"],
+ ["मुख्यपृष्ठ","Home","index.html"],
+ ["सेवा","Services","services.html"],
+ ["माझा प्रभाग","My ward","ward.html"],
  ["सूचना व दस्तऐवज","Notices","notices.html"],
- ["निविदा","Tenders","#tenders"],
- ["विभाग","Departments","#depts"],
- ["पदाधिकारी","Office bearers","#bearers"],
+ ["निविदा","Tenders","tenders.html"],
+ ["विभाग","Departments","departments.html"],
+ ["पदाधिकारी","Office bearers","bearers.html"],
  ["अधिकारी सूची","Officer directory","directory.html"],
  ["नागरिकांची सनद","Citizen's charter","charter.html"],
- ["माहिती अधिकार","RTI","#transparency"],
+ ["माहिती अधिकार","RTI","rti.html"],
  ["तक्रार नोंदवा","Complaint","grievance.html"],
- ["संपर्क","Contact","#contact"]];
+ ["संपर्क","Contact","contact.html"]];
 
 const SERVICES=[
  {id:"tax",icon:"tax",n:["मालमत्ता कर","Property tax"],rts:["७ दिवस","7 days"],
@@ -904,26 +906,6 @@ function demoReset(){
    the interaction can be shown before the Corporation supplies the real
    प्रभाग रचना. Replace WARDBOX and WARDS with the notified boundaries and
    nothing else here needs to change. */
-const WARDBOX=[20.9750,75.5250,21.0450,75.6150];
-const WARDS=[[0,0,174,0,166,238,0,261],[174,0,411,0,414,229,166,238],[411,0,626,0,588,269,414,229],[626,0,812,0,766,222,588,269],[812,0,1000,0,1000,241,766,222],[0,261,166,238,182,491,0,518],[166,238,414,229,409,534,182,491],[414,229,588,269,588,489,628,751,413,721,409,534],[588,269,766,222,791,512,588,489],[766,222,1000,241,1000,488,791,512],[0,518,182,491,213,748,0,749],[182,491,409,534,413,721,213,748],[588,489,791,512,786,782,628,751],[791,512,1000,488,1000,751,786,782],[0,749,213,748,227,1000,0,1000],[213,748,413,721,390,1000,227,1000],[413,721,628,751,573,1000,390,1000],[628,751,786,782,801,1000,573,1000],[786,782,1000,751,1000,1000,801,1000]];
-
-/* ray casting over a flat [x0,y0,x1,y1,...] ring */
-function inWard(x,y,f){
-  let hit=false;
-  for(let i=0,j=f.length-2;i<f.length;j=i,i+=2){
-    const xi=f[i],yi=f[i+1],xj=f[j],yj=f[j+1];
-    if((yi>y)!==(yj>y) && x<(xj-xi)*(y-yi)/(yj-yi)+xi) hit=!hit;
-  }
-  return hit;
-}
-function wardAt(lat,lng){
-  const [a0,o0,a1,o1]=WARDBOX;
-  const x=(lng-o0)/(o1-o0)*1000, y=(a1-lat)/(a1-a0)*1000;   /* north at the top */
-  if(x<0||x>1000||y<0||y>1000) return -1;
-  for(let i=0;i<WARDS.length;i++) if(inWard(x,y,WARDS[i])) return i;
-  return -1;
-}
-
 let wardSel=-1, wardPos=null;
 function wardDraw(){
   const path=WARDS.map((f,i)=>{
