@@ -131,15 +131,27 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",
 const dev=s=>String(s).replace(/[0-9]/g,d=>"०१२३४५६७८९"[d]);
 let L=0;
 
-const NAV=[["सेवा","Services","index.html#main"],["माझा प्रभाग","My ward","index.html#ward"],
- ["सूचना","Notices","notices.html"],["योजना","Schemes","index.html#schemes"],
- ["निविदा","Tenders","index.html#tenders"],["पदाधिकारी","Office bearers","index.html#bearers"],
- ["पारदर्शकता","Transparency","index.html#transparency"],["विभाग","Departments","index.html#depts"],
- ["माहिती अधिकार","RTI","index.html#transparency"],["संपर्क","Contact","#contact"]];
+const NAV=[
+ ["सेवा","Services","index.html#main"],
+ ["माझा प्रभाग","My ward","index.html#ward"],
+ ["सूचना व दस्तऐवज","Notices","notices.html"],
+ ["निविदा","Tenders","index.html#tenders"],
+ ["विभाग","Departments","index.html#depts"],
+ ["पदाधिकारी","Office bearers","index.html#bearers"],
+ ["अधिकारी सूची","Officer directory","directory.html"],
+ ["नागरिकांची सनद","Citizen's charter","charter.html"],
+ ["माहिती अधिकार","RTI","index.html#transparency"],
+ ["तक्रार नोंदवा","Complaint","grievance.html"],
+ ["संपर्क","Contact","#contact"]];
 
 function paintChrome(){
   document.documentElement.lang = L ? "en" : "mr";
-  $("#nav").innerHTML = NAV.map(n=>`<li><a href="${n[2]}">${esc(n[L])}</a></li>`).join("");
+  const here=location.pathname.split("/").pop()||"index.html";
+  const cur=n=>{
+    if(window.navParent) return n[2].endsWith(window.navParent);
+    const f=n[2].split("#")[0]; return (f||"index.html")===here &&
+      !(here==="index.html"&&n[2].startsWith("#")&&n[2]!=="#main");};
+  $("#nav").innerHTML = NAV.map(n=>`<li><a href="${n[2]}"${cur(n)?' aria-current="page"':""}>${esc(n[L])}</a></li>`).join("");
   $$("[data-t]").forEach(el=>{ const v=T[el.dataset.t]; if(v) el.textContent=v[L]; });
   $("#mr").setAttribute("aria-pressed",String(L===0));
   $("#en").setAttribute("aria-pressed",String(L===1));

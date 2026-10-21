@@ -447,10 +447,18 @@ const P={ // icon paths
 };
 const ic=(k,c)=>`<svg class="ic ${c||""}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${P[k]||""}</svg>`;
 
-const NAV=[["सेवा","Services","#main"],["माझा प्रभाग","My ward","#ward"],["सूचना","Notices","#notices"],["योजना","Schemes","#schemes"],
- ["निविदा","Tenders","#tenders"],["पदाधिकारी","Office bearers","#bearers"],["आयुक्तांचा संदेश","Commissioner","#message"],
- ["पारदर्शकता","Transparency","#transparency"],["विभाग","Departments","#depts"],["शहर","The city","#gallery"],
- ["माहिती अधिकार","RTI","#transparency"],["पदभरती","Recruitment","#notices"],["संपर्क","Contact","#contact"]];
+const NAV=[
+ ["सेवा","Services","#main"],
+ ["माझा प्रभाग","My ward","#ward"],
+ ["सूचना व दस्तऐवज","Notices","notices.html"],
+ ["निविदा","Tenders","#tenders"],
+ ["विभाग","Departments","#depts"],
+ ["पदाधिकारी","Office bearers","#bearers"],
+ ["अधिकारी सूची","Officer directory","directory.html"],
+ ["नागरिकांची सनद","Citizen's charter","charter.html"],
+ ["माहिती अधिकार","RTI","#transparency"],
+ ["तक्रार नोंदवा","Complaint","grievance.html"],
+ ["संपर्क","Contact","#contact"]];
 
 const SERVICES=[
  {id:"tax",icon:"tax",n:["मालमत्ता कर","Property tax"],rts:["७ दिवस","7 days"],
@@ -645,7 +653,10 @@ function paint(){
   $("#q").placeholder=PH[L];
   $("#mr").setAttribute("aria-pressed",String(L===0)); $("#en").setAttribute("aria-pressed",String(L===1));
 
-  $("#nav").innerHTML=NAV.map((n,i)=>`<li><a href="${n[2]}"${i===0?' aria-current="page"':''}>${esc(L?n[1]:n[0])}</a></li>`).join("");
+  const here=location.pathname.split("/").pop()||"index.html";
+  const cur=n=>{const f=n[2].split("#")[0]; return (f||"index.html")===here &&
+    !(here==="index.html"&&n[2].startsWith("#")&&n[2]!=="#main");};
+  $("#nav").innerHTML=NAV.map(n=>`<li><a href="${n[2]}"${cur(n)?' aria-current="page"':""}>${esc(L?n[1]:n[0])}</a></li>`).join("");
   $("#tiles").innerHTML=SERVICES.map(s=>`<a class="tile" href="#s-${s.id}" data-svc="${s.id}">${ic(s.icon)}
     <span class="nm">${esc(s.n[L])}</span><span class="rt">${L?"RTS ":"लोकसेवा हक्क "}${esc(s.rts[L])}</span></a>`).join("");
   ticker();
